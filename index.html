@@ -251,6 +251,15 @@ h1.title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:clamp(34p
 }
 @media (prefers-reduced-motion:reduce){.shot-btn.pulse{animation:none}#feedback.pop{animation-duration:.01s}}
 
+#hud:has(#nowCue.show)~#controls .shot-btn:not(.sb-dive){border-color:#ffd23e;box-shadow:inset 0 -6px 0 rgba(0,0,0,.3),0 0 0 3px #ffd23e,0 0 22px 6px rgba(255,210,62,.75)}
+/* ===== corner scoreboard ===== */
+body:not(.p2) #scoreBug{left:auto;right:10px;transform:none;min-width:150px;padding:4px 10px 5px;border-radius:10px;
+ background:linear-gradient(180deg,#176b4a,#0f4a34);border:2px solid #e9f7ee}
+body:not(.p2) #scoreBug .names{font-size:11.5px;gap:10px}
+body:not(.p2) #scoreBug .names span{max-width:84px;overflow:hidden;text-overflow:ellipsis}
+body:not(.p2) #scoreNums{font-size:26px}
+body:not(.p2) #firstTo{font-size:10.5px;color:#d5eadc}
+body:not(.p2) #soundBtn{right:auto;left:66px}
 /* ===== Foggy-style readability upgrades (v8) ===== */
 .bokeh{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.55;mix-blend-mode:screen;
  background:
@@ -5114,13 +5123,13 @@ var STR={
  bn:{title:"কুয়াশা কোর্ট",tagline:"কুয়াশা, গরম চা আর শীতের রাতের লড়াই!",move:"নড়াচড়া",shots:"শট",
   legendNote:"স্টিকের দিকে নিশানা করো · রিং বন্ধ হওয়ার মুহূর্তে মারো · Esc চাপলে বিরতি",
   you:"তুমি",opp:"প্রতিপক্ষ",pow:"পাওয়ার",spd:"স্পিড",tec:"টেকনিক",normal:"মাঝারি",hard:"কঠিন",
-  menuNote:"প্রথম ম্যাচটা ছোট — ১১ পয়েন্টের। ভেতরের সাইড লাইন আর পেছনের লাইন পর্যন্তই ইন। হারলে চা খাওয়াতে হবে!",
+  menuNote:"প্রথম ম্যাচটা ছোট — ১১ পয়েন্টের, তারপর ২১। সার্ভের সময় নিজের ঘরে থাকবে। ভেতরের সাইড লাইন আর পেছনের লাইন পর্যন্তই ইন। হারলে চা খাওয়াতে হবে!",
   beatBot:"বটকে হারাও",online:"বন্ধুর সাথে অনলাইন",soonBadge:"শিগগিরই আসছে",invite:"বন্ধুকে ডাকো — একই ফোনে ২ জন",watch:"লাইভ ম্যাচ দেখো",newBadge:"নতুন",
   clear:"ক্লিয়ার",drop:"ড্রপ",smash:"স্ম্যাশ",dive:"ডাইভ",firstTo:"প্রথমে ১১ পয়েন্ট",rally:"র‍্যালি",matchPoint:"ম্যাচ পয়েন্ট!",deuce:"ডিউস · ২ পয়েন্টে এগোতে হবে",fire:"চা-পাওয়ার! স্ম্যাশ মারো",fireHit:"আগুন স্ম্যাশ!",bestStreak:"টানা সেরা জয়",bestRally:"সবচেয়ে লম্বা র‍্যালি",statRally:"লম্বা র‍্যালি",statSmash:"স্ম্যাশ",statPerfect:"নিখুঁত শট",
-  serveYou:"তোমার সার্ভ — ক্লিয়ার বা ড্রপ চাপো",serveP2:"P2-এর সার্ভ — ক্লিয়ার বা ড্রপ চাপো",serveBot:"প্রতিপক্ষ সার্ভ করছে…",
+  serveYou:"তোমার সার্ভ — উঁচু, শর্ট বা ফ্ল্যাট",serveP2:"P2-এর সার্ভ — উঁচু, শর্ট বা ফ্ল্যাট",serveBot:"প্রতিপক্ষ সার্ভ করছে…",
   hintRing:"রিংয়ের কাছে যাও, রিং বন্ধ হলেই মারো!",hintSmash:"স্ম্যাশ আসছে — ডাইভ করো!",hintDrop:"ও পেছনে আছে — ড্রপ মারো!",
   hintAim:"স্টিক ধরে দিকে নিশানা করো",
-  level:"লেভেল",levelCleared:"লেভেল পার",levelLocked:"আগের লেভেল জিতলে এই বট খুলবে",levelUnlocked:"নতুন লেভেল খুলে গেছে!",coachServe:"সার্ভ: ক্লিয়ার = উঁচু-গভীর · ড্রপ = নেটের কাছে ছোট",coachReceive:"মাঝখানে থাকো, রিং দেখলেই সেদিকে দৌড়াও",
+  level:"লেভেল",levelCleared:"লেভেল পার",levelLocked:"আগের লেভেল জিতলে এই বট খুলবে",levelUnlocked:"নতুন লেভেল খুলে গেছে!",coachServe:"সার্ভ: ক্লিয়ার উঁচু · ড্রপ শর্ট · স্ম্যাশ ফ্ল্যাট",coachReceive:"মাঝখানে থাকো, রিং দেখলেই সেদিকে দৌড়াও",
   coachRing:"রিংয়ের কাছে যাও — রিং বন্ধ হলেই মারো!",coachReady:"ভালো শট! মাঝখানে ফিরে পরেরটার জন্য তৈরি থাকো",
   coachSmash:"স্ম্যাশ আসছে — ডাইভ বোতাম চাপো!",nowCue:"এখনই মারো!",gamePoint:"গেম পয়েন্ট!",
   serveFaultWhy:"সার্ভ নেটে আটকালো — পরেরবার একটু উঁচু করে মারো",
@@ -5154,19 +5163,19 @@ var STR={
   tut1:"বাম দিকের স্টিক (বা WASD / তীর চিহ্ন) দিয়ে কোর্টে দৌড়াও। শাটল যেখানে পড়বে সেখানে রিং দেখাবে — রিংয়ের কাছে যাও।",
   tut2:"রিংটা ছোট হতে হতে বন্ধ হওয়ার মুহূর্তে শট চাপো — ওটাই নিখুঁত সময়। স্টিক যেদিকে ধরে রাখবে, শট সেদিকেই যাবে: বাম-ডান কোণে, উপরে গভীরে, নিচে নেটের কাছে।",
   tut3:"ক্লিয়ার (H/১) পেছনে উঁচু শট, ড্রপ (J/২) নেটের কাছে নরম, স্ম্যাশ (K/৩) উঁচু শাটলে জোরে, ডাইভ (Space/৪) দূরের শাটলে ঝাঁপ।",
-  tut4:"সিঙ্গলস লাইনই ইন — ভেতরের সাইড লাইন আর পেছনের লাইন পর্যন্ত। প্রথমে ১১ পয়েন্ট পেলেই জয়; ১০–১০ হলে ২ পয়েন্টে এগোতে হবে (সর্বোচ্চ ১৫)। পরপর ৩টা নিখুঁত শট মারলে চা-পাওয়ার — পরের স্ম্যাশ আগুন!",
+  tut4:"সিঙ্গলস লাইনই ইন — ভেতরের সাইড লাইন আর পেছনের লাইন পর্যন্ত। প্রথম বট ম্যাচ ১১ পয়েন্টের, পরে আর অনলাইনে ২১; ২ পয়েন্টে এগিয়ে জিততে হবে। পরপর ৩টা নিখুঁত শট মারলে চা-পাওয়ার — পরের স্ম্যাশ আগুন!",
   tut5:"২ জন মোডে: P1 = WASD + ১/২/৩/৪, P2 = তীর চিহ্ন + ৭/৮/৯/০। ফোনে P2-এর বোতাম উপরে থাকবে।",
   ranks:["নতুন","পাড়ার তারকা","কোর্টের নায়ক","কুয়াশা-যোদ্ধা","শীতের রাজা"]},
  en:{title:"Kuasha Court",tagline:"Fog, hot tea and a winter-night battle!",move:"Move",shots:"Shots",
   legendNote:"Aim with the stick · hit as the ring closes · Esc to pause",
   you:"You",opp:"Opponent",pow:"Power",spd:"Speed",tec:"Technique",normal:"Normal",hard:"Hard",
-  menuNote:"First match is short — first to 11. Singles lines are in: inner sidelines and the back line. Loser buys the cha!",
+  menuNote:"First match is short — first to 11, then 21. You stay in your box while serving. Singles lines are in: inner sidelines and the back line. Loser buys the cha!",
   beatBot:"Beat the bot",online:"Play a friend online",soonBadge:"Coming soon",invite:"Invite a friend — 2P same device",watch:"Watch live match",newBadge:"New",
   clear:"Clear",drop:"Drop",smash:"Smash",dive:"Dive",firstTo:"First to 11",rally:"Rally",matchPoint:"Match point!",deuce:"Deuce · win by 2",fire:"Cha power! Now smash",fireHit:"Fire smash!",bestStreak:"Best win streak",bestRally:"Longest rally",statRally:"Longest rally",statSmash:"Smashes",statPerfect:"Perfect hits",
-  serveYou:"Your serve — tap Clear or Drop",serveP2:"P2 to serve — tap Clear or Drop",serveBot:"Opponent is serving…",
+  serveYou:"Your serve — high, short or flat",serveP2:"P2 to serve — high, short or flat",serveBot:"Opponent is serving…",
   hintRing:"Run to the ring, hit as it closes!",hintSmash:"Smash incoming — dive!",hintDrop:"They're deep — play the drop!",
   hintAim:"Hold the stick to aim your shot",
-  level:"Level",levelCleared:"levels cleared",levelLocked:"Beat the previous level to unlock this bot",levelUnlocked:"New level unlocked!",coachServe:"Serve: Clear = high & deep · Drop = short at the net",coachReceive:"Stay central — run to the ring when it shows",
+  level:"Level",levelCleared:"levels cleared",levelLocked:"Beat the previous level to unlock this bot",levelUnlocked:"New level unlocked!",coachServe:"Serve: Clear high · Drop short · Smash flat",coachReceive:"Stay central — run to the ring when it shows",
   coachRing:"Get to the ring — hit as it closes!",coachReady:"Nice! Back to centre, ready for the next one",
   coachSmash:"Smash incoming — tap Dive!",nowCue:"NOW!",gamePoint:"Game point!",
   serveFaultWhy:"Serve caught the net — lift it a little higher next time",
@@ -5200,7 +5209,7 @@ var STR={
   tut1:"Move with the left stick (or WASD / arrow keys). The ring shows where the shuttle will land — run to it.",
   tut2:"Press a shot as the ring shrinks shut — that's the perfect moment. Hold the stick to aim: left/right for corners, up for deep, down for near the net.",
   tut3:"Clear (H/1) high to the back, Drop (J/2) soft at the net, Smash (K/3) hard on a high shuttle, Dive (Space/4) to lunge for far ones.",
-  tut4:"Singles lines are in — inner sidelines and the back line. First to 11 wins; from 10–10 win by 2 (cap 15). Three perfect shots in a row charges a fire smash!",
+  tut4:"Singles lines are in — inner sidelines and the back line. The first bot match is to 11, later ones and online to 21; win by 2. Three perfect shots in a row charges a fire smash!",
   tut5:"2P mode: P1 = WASD + 1/2/3/4, P2 = arrow keys + 7/8/9/0. On phones P2's buttons sit at the top.",
   ranks:["Rookie","Para Star","Court Hero","Fog Fighter","Winter King"]}
 };
@@ -5240,7 +5249,11 @@ function saveGame(){
  }catch(e){}
 })();
 function esc(v){return String(v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function t(k){return STR[S.lang][k]||k;}
+function t(k){
+ if(k==="firstTo"&&typeof G!=="undefined"&&G.target===21)return t0(k).replace("১১","২১").replace("11","21");
+ return t0(k);
+}
+function t0(k){return STR[S.lang][k]||k;}
 function bnNum(n){ if(S.lang!=="bn")return String(n); var d="০১২৩৪৫৬৭৮৯"; return String(n).replace(/[0-9]/g,function(c){return d[+c];}); }
 function nameOf(p){return S.lang==="bn"?p.nameBn:p.nameEn;}
 function archOf(p){return S.lang==="bn"?p.archBn:p.archEn;}
@@ -5858,7 +5871,7 @@ function guestShot(type,aim){
 }
 
 /* --- shareable join link: ?room=CODE --- */
-function roomLink(){return location.origin+location.pathname+"?v=10&room="+NET.code;}
+function roomLink(){return location.origin+location.pathname+"?v=11&room="+NET.code;}
 function showShareLink(){
  var w=$("netShareWrap"),inp=$("netLink");
  if(w&&inp&&NET.code){inp.value=roomLink();w.style.display="block";}
@@ -6708,7 +6721,7 @@ function setAppearance(actor,data){
  actor.mats.skin.color.setHex(data.skin);
  actor.mats.cap.color.setHex(data.cap);
  actor.mats.scarf.color.setHex(data.scarf);
- actor.body.scale.setScalar((data.build||1)*1.15);
+ actor.body.scale.setScalar((data.build||1)*.8); /* proportions of the reference view */
 }
 function animateActor(a,dt,time){
  var speed=Math.hypot(a.vel.x,a.vel.z);
@@ -6874,6 +6887,10 @@ function moveSpeed(a){
  return s;
 }
 function clampToCourt(a){
+ if(G.state==="serve"&&a.home){
+  var sg=a.home.x>0?1:-1,bx=sg*clamp(a.pos.x*sg,.1,2.5),bz=a.side*clamp(a.pos.z*a.side,2.0,6.0);
+  a.pos.x+=clamp(bx-a.pos.x,-.14,.14);a.pos.z+=clamp(bz-a.pos.z,-.14,.14);
+ }
  a.pos.x=clamp(a.pos.x,-3.15,3.15);
  if(a.side>0)a.pos.z=clamp(a.pos.z,.35,7.05);else a.pos.z=clamp(a.pos.z,-7.05,-.35);
 }
@@ -6901,13 +6918,15 @@ function refreshHUDText(){
 }
 function matchOver(){
  var hi=Math.max(G.scoreA,G.scoreB),lo=Math.min(G.scoreA,G.scoreB);
- return (hi>=11&&hi-lo>=2)||hi>=15;
+ var n=G.target||11;
+ return (hi>=n&&hi-lo>=2)||hi>=(n===21?30:15);
 }
 function updateInfoLine(){
+ var n=G.target||11,cap=n===21?30:15;
  var hi=Math.max(G.scoreA,G.scoreB),lo=Math.min(G.scoreA,G.scoreB),txt=t("firstTo");
  if(G.state==="rally"&&G.rally>=4)txt=t("rally")+" "+bnNum(G.rally);
- else if(!matchOver()&&hi>=10&&(hi>lo||hi===14))txt=(G.mode==="bot"||G.mode==="online")?t("gamePoint"):t("matchPoint");
- else if(lo>=10)txt=t("deuce");
+ else if(!matchOver()&&hi>=n-1&&(hi>lo||hi===cap-1))txt=(G.mode==="bot"||G.mode==="online")?t("gamePoint"):t("matchPoint");
+ else if(lo>=n-1)txt=t("deuce");
  $("firstTo").textContent=(G.mode==="watch"?"● "+t("liveDemo")+" · ":"")+txt;
 }
 function paintFire(){
@@ -6937,6 +6956,8 @@ function startMatch(mode){
  audioInit();closeModal();
  G.mode=mode;S.mode=mode;S.paused=false;
  G.scoreA=0;G.scoreB=0;G.server=1;G.firstRally=true;G.ratingDelta=0;
+ /* first bot match is a short warm-up; 2P on one phone stays short too */
+ G.target=(mode==="online"||(mode==="bot"&&S.wins+S.losses>0))?21:11;
  G.stats={rally:0,smash:0,perfect:0};G.levelUnlockedNow=false;
  [actorA,actorB].forEach(function(a){a.combo=0;a.fire=false;a.dash=null;a.mv=null;a.jumpT=0;a.diveWindow=0;a.recovery=0;a.whiffCd=0;a.celebrateT=0;a.sadT=0;a.swingT=0;a.diveT=0;});
  setAppearance(actorA,CHARS[S.charIdx]);
@@ -6953,6 +6974,7 @@ function startMatch(mode){
  $("hud").classList.remove("hidden");
  $("controls").classList.toggle("hidden",mode==="watch");
  $("controls2").classList.toggle("hidden",mode!=="local2p");
+ document.body.classList.toggle("p2",mode==="local2p");
  $("watchExit").classList.toggle("hidden",mode!=="watch");
  $("pointBanner").classList.remove("show");
  refreshHUDText();
@@ -6982,6 +7004,7 @@ function setupServe(){
  var server=G.server>0?actorA:actorB,receiver=other(server);
  var sScore=G.server>0?G.scoreA:G.scoreB;
  var sx=(sScore%2===0?-0.78:0.78);
+ if(isGuest())sx=-sx; /* the guest sees the court turned around */
  server.home={x:sx,z:server.side*3.15};
  receiver.home={x:-sx*.7,z:receiver.side*3.7};
  actorA.aiTarget={x:actorA.home.x,z:actorA.home.z};
@@ -7001,7 +7024,7 @@ function setupServe(){
 function updateServePulse(){
  setTimeout(paintFire,0);
  document.querySelectorAll("#shotPad1 .shot-btn").forEach(function(b){
-  b.classList.toggle("pulse",G.state==="serve"&&G.server>0&&controlOf(actorA)==="human1"&&(b.dataset.shot==="clear"||b.dataset.shot==="drop"));
+  b.classList.toggle("pulse",G.state==="serve"&&G.server>0&&controlOf(actorA)==="human1"&&b.dataset.shot!=="dive");
  });
 }
 function predictLanding(){
@@ -7081,10 +7104,11 @@ function executeShot(actor,type,grade,aim){
  launch(actor,type,{x:targetX,z:-actor.side*depth},T,risky);
 }
 function serveShot(actor,type,aim){
- var depth=rand(2.8,4.4);
- var targetX=Math.abs(aim.x)>.25?aim.x*1.9:rand(-1.7,1.7);
- if(type==="drop")depth=rand(2.3,3.1);
- launch(actor,"serve",{x:clamp(targetX,-2.3,2.3),z:-actor.side*depth},type==="drop"?1.05:1.35);
+ var depth=type==="drop"?rand(2.3,3.1):type==="smash"?rand(3.9,4.8):rand(4.6,5.9);
+ /* serve goes diagonally; the stick picks middle or wide */
+ var dir=actor.home&&actor.home.x>0?-1:1;
+ var wide=Math.abs(aim.x)>.25?1.25+aim.x*dir*.95:rand(.5,1.8);
+ launch(actor,"serve",{x:dir*clamp(wide,.25,2.35),z:-actor.side*depth},type==="drop"?1.05:type==="smash"?.85:1.5);
  if(actor===actorA&&Math.random()<.25)speakLater("serveGood",false,600);
  setHint(G.firstRally?t("hintRing"):t("hintAim"),G.firstRally?3000:1500);
  G.firstRally=false;
@@ -7092,11 +7116,11 @@ function serveShot(actor,type,aim){
 function humanAttempt(actor,type,aim){
  if(S.paused||(modalOpen()&&!(isHost()&&actor===actorB)))return;
  if(isGuest()){
-  if(G.state==="serve"&&(G.server<0||(type!=="clear"&&type!=="drop")))return;
+  if(G.state==="serve"&&(G.server<0||type==="dive"))return;
   guestShot(type,aim);return;
  }
  if(G.state==="serve"){
-  if(G.server===actor.side&&(type==="clear"||type==="drop"))serveShot(actor,type,aim);
+  if(G.server===actor.side&&type!=="dive")serveShot(actor,type,aim);
   return;
  }
  if(G.state!=="rally"||actor.whiffCd>0)return;
@@ -7476,7 +7500,7 @@ function update(dt){
   ringGroup.visible=false;updateCoach(false);
   if(controlOf(server)==="ai"){
    G.serveTimer+=dt;
-   if(G.serveTimer>1.1)serveShot(server,Math.random()<.4?"drop":"clear",{x:rand(-.8,.8),y:0});
+   if(G.serveTimer>1.1){var sr=Math.random();serveShot(server,(S.botIdx>=3&&sr<.15)?"smash":sr<.55?"drop":"clear",{x:rand(-.8,.8),y:0});}
   }
  }else if(G.state==="rally"){
   updateActorControl(actorA,dt);updateActorControl(actorB,dt);
@@ -7549,84 +7573,42 @@ function update(dt){
  var cu=camera.userData;
  if(cu.cx===undefined){cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
   cu.lx=0;cu.ly=.8;cu.lz=-2;cu.pSmashA=0;cu.pSmashB=0;cu.pDiveA=0;cu.pDiveB=0;}
+ if(G.state!=="menu"&&stringGroup)stringGroup.visible=false;else if(stringGroup)stringGroup.visible=true;
  if(G.state==="menu"){
+  cu.menu=true;
   camera.position.set(Math.sin(time*.14)*1.7,9.6,19.2);
   camera.lookAt(0,1.0,-2.2);
   cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
   cu.lx=0;cu.ly=1.0;cu.lz=-2.2;
  }else{
   var motion=(S.camMotion&&!reducedMotion)?1:0;
-  var inHall=ARENAS[S.arenaIdx]&&ARENAS[S.arenaIdx].id==="hall";
-  /* Foggy-wide base: far back + high, whole court in frame */
-  var baseY=portrait?11.4:9.4,baseZ=portrait?18.6:16.4;
-  if(inHall){baseY=Math.min(baseY,9.55);baseZ+=1.2;}
-  if(G.mode==="watch"){baseY+=.5;baseZ+=.8;}
-  /* event edges (works for human, AI and online guest alike): a smash gets a
-     very slight push-in, a dive a slight side shift — Foggy-scale, not cinema */
+  /* follow camera measured from the reference recording: it slides with your
+     player (sideways and in depth) and never turns toward the shuttle */
+  var follow=motion&&(G.mode==="bot"||G.mode==="online");
+  var px=follow?clamp(actorA.pos.x,-3,3):0;
+  var pz=follow?clamp(actorA.pos.z,.8,6.6):(G.mode==="local2p"||G.mode==="watch"?6.4:4.2);
+  /* a smash gets a very slight push-in */
   function camEdge(actor,pKey){
    var sm=(actor.swingType==="smash"&&actor.swingT>.88)?1:0;
-   var dv=actor.diveT>.88?1:0;
    if(motion&&sm&&!cu[pKey])G.camPunch=1;
-   if(motion&&dv&&!cu[pKey+"d"]){G.camDive=1;G.camDiveX=actor.pos.x;}
-   cu[pKey]=sm;cu[pKey+"d"]=dv;
+   cu[pKey]=sm;
   }
   camEdge(actorA,"pSmashA");camEdge(actorB,"pSmashB");
   G.camPunch=Math.max(0,(G.camPunch||0)-dt*2.4);
-  G.camDive=Math.max(0,(G.camDive||0)-dt*1.7);
-  var punchEnv=motion*Math.sin(clamp(1-G.camPunch,0,1)*Math.PI);
-  var diveEnv=motion*Math.sin(clamp(1-G.camDive,0,1)*Math.PI);
-  var depthF=clamp((Math.abs(shuttle.position.z)-2.2)/4.6,0,1);
-  var nearNet=1-clamp(Math.abs(shuttle.position.z)/3.4,0,1);
-  var tY,tZ,tX,lookX,lookY,lookZ;
-  if(G.state==="serve"){
-   /* serve framing stays WIDE like Foggy — only a whisper closer/lower,
-      whole court still in frame; rally framing glides from there */
-   var server=G.server>0?actorA:actorB;
-   if(server===actorA){
-    tY=baseY-.85*Math.max(motion,.35);
-    tZ=baseZ-1.0*Math.max(motion,.35);
-    tX=server.pos.x*.55;
-    lookX=server.pos.x*.25;lookY=.9;lookZ=-2.6;
-   }else{
-    tY=baseY-.45*Math.max(motion,.35);
-    tZ=baseZ-.6*Math.max(motion,.35);
-    tX=actorA.pos.x*.25+server.pos.x*.12;
-    lookX=server.pos.x*.28;lookY=.85;lookZ=-2.5;
-   }
-  }else{
-   /* rally/dead/over: subtle depth drift only, always wide */
-   tY=baseY-.35+depthF*.6-nearNet*.25*motion;
-   tZ=baseZ-.5+depthF*.8-nearNet*.3*motion;
-   tX=actorA.pos.x*.26+shuttle.position.x*.16+actorB.pos.x*.08;
-   lookX=shuttle.position.x*.3+actorB.pos.x*.1;
-   lookY=.7+clamp(shuttle.position.y,0,3)*.08;
-   lookZ=-1.7+depthF*.4-nearNet*.2*motion;
-   if(G.state==="dead"||G.state==="over"){
-    /* point end: settle a touch toward the winner, no orbit, stays wide */
-    var winA=G.lastWinner>0?actorA:actorB;
-    var settle=motion*.35;
-    tY-=settle*.5;tZ-=settle*.7;
-    tX=lerp(tX,winA.pos.x*.4,.5*motion);
-    lookX=lerp(lookX,winA.pos.x*.5,.55*motion);
-    lookY=lerp(lookY,.9,.5*motion);
-    lookZ=lerp(lookZ,winA.pos.z*.4,.5*motion);
-   }
-  }
-  /* slight smash push-in + dive side shift, both small and brief */
-  tZ-=punchEnv*.3;tY-=punchEnv*.1;
-  tX+=(G.camDiveX>=0?1:-1)*diveEnv*.45;tY-=diveEnv*.15;
-  lookX+=G.camDiveX*.16*diveEnv;
-  /* smooth everything — Foggy framing glides, never jumps */
-  var kPos=Math.min(1,dt*(G.state==="serve"?5:3.6));
-  var kLook=Math.min(1,dt*4.6);
-  cu.cx=lerp(cu.cx,tX,kPos);cu.cy=lerp(cu.cy,tY,kPos);cu.cz=lerp(cu.cz,tZ,kPos);
-  cu.lx=lerp(cu.lx,lookX,kLook);cu.ly=lerp(cu.ly,lookY,kLook);cu.lz=lerp(cu.lz,lookZ,kLook);
-  camera.position.set(cu.cx+(Math.random()-.5)*G.shake,
-                      cu.cy+(Math.random()-.5)*G.shake,cu.cz);
-  camera.lookAt(cu.lx,cu.ly,cu.lz);
-  /* FOV: Foggy-like constant; only a whisper of zoom on smash */
-  var baseFov=camera.aspect<.8?58:camera.aspect<1.2?52:47;
-  var tFov=baseFov-punchEnv*1.5;
+  var punch=motion*Math.sin(clamp(1-G.camPunch,0,1)*Math.PI);
+  var tX=px*.6;
+  var tY=4.95+pz*.34-punch*.1;
+  var tZ=12.55+pz*.4-punch*.3;
+  /* tip up a little for a high lob so the shuttle stays in view */
+  var tP=.33+pz*.031-(G.state==="rally"?clamp(shuttle.position.y-3.2,0,3)*.022:0);
+  if(cu.p===undefined||cu.menu){cu.p=tP;cu.menu=false;cu.cx=tX;cu.cy=tY;cu.cz=tZ;}
+  var k=1-Math.exp(-dt*5),kp=1-Math.exp(-dt*3);
+  cu.cx=lerp(cu.cx,tX,k);cu.cy=lerp(cu.cy,tY,k);cu.cz=lerp(cu.cz,tZ,k);cu.p=lerp(cu.p,tP,kp);
+  var sx=cu.cx+(Math.random()-.5)*G.shake,sy=cu.cy+(Math.random()-.5)*G.shake;
+  camera.position.set(sx,sy,cu.cz);
+  camera.lookAt(sx,sy-Math.sin(cu.p)*10,cu.cz-Math.cos(cu.p)*10);
+  /* same vertical view as the reference on a phone; narrower on wide screens */
+  var tFov=(camera.aspect<.8?52:camera.aspect<1.2?48:43)-punch*1.5;
   if(Math.abs(camera.fov-tFov)>.02){
    camera.fov=lerp(camera.fov,tFov,Math.min(1,dt*7));
    camera.updateProjectionMatrix();
@@ -7640,7 +7622,7 @@ function update(dt){
  /* hall roof beams sit at y=11.1 — cap below them only in the hall */
  var hallNow=ARENAS[S.arenaIdx]&&ARENAS[S.arenaIdx].id==="hall";
  camera.position.y=clamp(camera.position.y,3.2,hallNow?9.75:12.6);
- camera.position.z=clamp(camera.position.z,13.5,21.5);
+ camera.position.z=clamp(camera.position.z,12,21.5);
 }
 /* ================= INPUT ================= */
 function setupJoystick(el,player){
