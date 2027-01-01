@@ -5282,14 +5282,14 @@ var LOCK_ICON='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"
 
 /* ================= STATE ================= */
 var S={
- lang:"bn", sound:true, volume:1, voice:true, music:true, camMotion:true, camMode:"classic", graphics:"auto", quality:"pretty",
+ lang:"bn", sound:true, volume:1, voice:true, music:true, camMotion:true, camMode:"classic", graphics:"auto", quality:"medium", perfV15:0,
  charIdx:0, botIdx:0, arenaIdx:0, difficulty:"normal",
  profileName:"", rating:1000, wins:0, losses:0, chaWon:0, chaLost:0,
  unlockedHard:{}, botLevel:0, beatenBots:{}, mode:"menu", paused:false, modalReturn:null
 };
 var SAVE_KEY="kuasha-court-v1";
 var CAM_MODES=["classic","action","side","cinematic","top","orbit"];
-var SAVE_FIELDS=["lang","sound","volume","voice","music","camMotion","camMode","graphics","charIdx","botIdx","arenaIdx","difficulty","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
+var SAVE_FIELDS=["lang","sound","volume","voice","music","camMotion","camMode","graphics","perfV15","charIdx","botIdx","arenaIdx","difficulty","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
 S.streak=0;S.bestStreak=0;S.bestRally=0;
 function saveGame(){
  try{var o={};SAVE_FIELDS.forEach(function(k){o[k]=S[k];});localStorage.setItem(SAVE_KEY,JSON.stringify(o));}catch(e){}
@@ -5305,6 +5305,7 @@ function saveGame(){
   if(S.botIdx>S.botLevel)S.botIdx=S.botLevel;
   if(!STR[S.lang])S.lang="bn";
   if(CAM_MODES.indexOf(S.camMode)<0)S.camMode="classic";
+  if(!S.perfV15){if(S.graphics==="pretty"||S.graphics==="ultra")S.graphics="auto";S.perfV15=1;} /* v15: one-time reset of heavy saved tier; user can re-pick */
  }catch(e){}
 })();
 function esc(v){return String(v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -5956,7 +5957,7 @@ function guestShot(type,aim){
 }
 
 /* --- shareable join link: ?room=CODE --- */
-function roomLink(){return location.origin+location.pathname+"?v=14&room="+NET.code;}
+function roomLink(){return location.origin+location.pathname+"?v=15&room="+NET.code;}
 function showShareLink(){
  var w=$("netShareWrap"),inp=$("netLink");
  if(w&&inp&&NET.code){inp.value=roomLink();w.style.display="block";}
@@ -6130,6 +6131,9 @@ function initScene(){
  buildAtmosphere();
  buildFireflies();
  buildToyToReal();
+ /* perf: scenery never casts shadows (actors do) — halves shadow-pass draw calls */
+ [laneGroup,fieldGroup,hallGroup,crowdGroup,stringGroup].forEach(function(gr){
+  if(gr)gr.traverse(function(o){o.castShadow=false;});});
  initPostFX();
  initOrbitControls();
  window.addEventListener("resize",onResize);onResize();
@@ -6750,7 +6754,7 @@ function applyArena(){
  if(!scene)return;
  var ar=ARENAS[S.arenaIdx];
  courtMat.color.setHex(ar.court);apronMat.color.setHex(ar.apron);groundMat.color.setHex(ar.ground);
- scene.fog.color.setHex(ar.fog);scene.fog.density=ar.fogD*(S.quality==="fast"?.75:1);
+ scene.fog.color.setHex(ar.fog);scene.fog.density=ar.fogD*(S.quality==="fast"?.75:S.quality==="medium"?.88:1);
  scene.background.setHex(ar.sky);
  dirLight.color.setHex(ar.light);
  laneGroup.visible=ar.id==="lane";
@@ -6761,13 +6765,14 @@ function applyArena(){
 }
 function applyQuality(){
  var q=S.graphics;
- if(q==="auto")q=((navigator.hardwareConcurrency||4)<=4)?"fast":"pretty";
+ if(q==="auto")q=((navigator.hardwareConcurrency||4)<=4)?"fast":"medium";
  if(q==="ultra"&&((navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory&&navigator.deviceMemory<=2)))q="pretty";
  S.quality=q;
  saveGame();
  if(!renderer)return;
- var isFast=q==="fast",isUltra=q==="ultra";
- var cap=isUltra?2:Math.min(1.65,(_prCap>0?_prCap:2));
+ var isFast=q==="fast",isMed=q==="medium",isUltra=q==="ultra";
+ var tierCap=isUltra?1.75:isMed?1.25:1.5;
+ var cap=Math.min(tierCap,(_prCap>0?_prCap:tierCap));
  var dpr=isFast?1:Math.min(devicePixelRatio||1,cap);
  if(!isFinite(dpr)||dpr<=0)dpr=1;
  renderer.setPixelRatio(dpr);
@@ -6777,13 +6782,13 @@ function applyQuality(){
  if(shafts)shafts.forEach(function(m){m.material.opacity=isUltra?.15:.11;});
  renderer.shadowMap.enabled=!isFast;
  dirLight.castShadow=!isFast;
- if(dirLight.shadow&&dirLight.shadow.mapSize){var ms=isUltra?2048:1024;if(dirLight.shadow.mapSize.x!==ms){dirLight.shadow.mapSize.set(ms,ms);if(dirLight.shadow.map){dirLight.shadow.map.dispose();dirLight.shadow.map=null;}}}
- if(fogPoints){fogPoints.visible=true;fogPoints.geometry.setDrawRange(0,isFast?90:240);}
- if(fireflyPoints){fireflyPoints.visible=!isFast;fireflyPoints.geometry.setDrawRange(0,isUltra?95:55);}
+ if(dirLight.shadow&&dirLight.shadow.mapSize){var ms=isUltra?2048:isMed?512:1024;if(dirLight.shadow.mapSize.x!==ms){dirLight.shadow.mapSize.set(ms,ms);if(dirLight.shadow.map){dirLight.shadow.map.dispose();dirLight.shadow.map=null;}}}
+ if(fogPoints){fogPoints.visible=true;fogPoints.geometry.setDrawRange(0,isFast?70:isMed?120:240);}
+ if(fireflyPoints){fireflyPoints.visible=!isFast;fireflyPoints.geometry.setDrawRange(0,isUltra?95:isMed?30:55);}
  if(fairyPoints)fairyPoints.visible=!isFast;
- mistPlanes.concat(shafts).forEach(function(m){m.visible=!isFast;});
- crowdFigures.forEach(function(f,i){f.visible=!isFast||i%2===0;});
- scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
+ mistPlanes.concat(shafts).forEach(function(m){m.visible=!(isFast||isMed);});
+ crowdFigures.forEach(function(f,i){f.visible=isFast?i%3===0:isMed?i%2===0:true;});
+ if(window.__shadowOn!==!isFast){window.__shadowOn=!isFast;scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});} /* only recompile when shadow state flips */
  applyArena();
 }
 window.__applyArena=applyArena;
@@ -7175,7 +7180,7 @@ function startMatch(mode){
  if(mode==="online"){
   setAppearance(actorB,CHARS[NET.peerChar]);
   joyVec[2]={x:0,y:0};lastAim[2]={x:0,y:0};NET.buf=[];NET.snap=null;NET.sendT=0;NET.lastIn="";
-  _prCap=1.5;if(renderer&&S.quality==="pretty")renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  _prCap=1.25;applyQuality();
   if(NET.host)netSend({k:"start"});else G.server=-1;
  }
  G.pending=null;G.hist=[];G.ft=0;G.lastWinner=0;G.pointReason="";
@@ -7199,7 +7204,7 @@ function startMatch(mode){
 }
 function quitToMenu(){
  voiceStop();setMusic("menu");
- _prCap=2;if(renderer)renderer.setPixelRatio(S.quality==="fast"?1:Math.min(devicePixelRatio||1,S.quality==="ultra"?2:1.65));
+ _prCap=2;applyQuality();
  netClose();S.paused=false;
  G.state="menu";S.mode="menu";S.paused=false;
  $("hud").classList.add("hidden");
@@ -7242,10 +7247,11 @@ function updateServePulse(){
   b.classList.toggle("pulse",G.state==="serve"&&G.server>0&&controlOf(actorA)==="human1"&&b.dataset.shot!=="dive");
  });
 }
+var _pp=new THREE.Vector3(),_pv=new THREE.Vector3();
 function predictLanding(){
- var p=shuttle.position.clone(),v=G.vel.clone(),time=0;
- for(var i=0;i<600;i++){
-  var r=flightStep(p,v,PH);time+=PH;
+ var p=_pp.copy(shuttle.position),v=_pv.copy(G.vel),time=0,h=1/60;
+ for(var i=0;i<300;i++){
+  var r=flightStep(p,v,h);time+=h;
   if(r==="net")return{x:p.x,z:0,time:time,net:true};
   if(p.y<=.06)break;
  }
@@ -7706,7 +7712,7 @@ function showRing(land,time){
  ringOuter.scale.setScalar((inWindow?1.14:1)+Math.sin(time*(inWindow?16:8))*.05);
  ringBeam.material.opacity=inWindow?.16:(.05+Math.sin(time*6)*.025);
  var nc=$("nowCue");
- if(nc){nc.textContent=t("nowCue");nc.classList.toggle("show",!!(inWindow&&(G.mode==="bot"||G.mode==="online"||G.mode==="local2p")));}
+ if(nc){var _nct=t("nowCue");if(nc.textContent!==_nct)nc.textContent=_nct;var _ncs=!!(inWindow&&(G.mode==="bot"||G.mode==="online"||G.mode==="local2p"));if(nc.classList.contains("show")!==_ncs)nc.classList.toggle("show",_ncs);}
  if((G.mode==="bot"||G.mode==="online")&&G.shotType==="smash"&&incomingToA&&G.hintCd<=0){
   setHint(t("hintSmash"),1600);G.hintCd=6;
  }
@@ -8041,17 +8047,25 @@ setTimeout(autoJoinFromLink,600); /* let the first frames render before joining 
 refreshHUDText();
 window.__game={G:G,S:S,MUS:MUS,VO:VO,setMusic:setMusic,speak:speak,startMatch:startMatch,quitToMenu:quitToMenu,
  humanAttempt:humanAttempt,actorA:actorA,actorB:actorB,camera:camera,scene:scene,renderer:renderer,applyQuality:applyQuality,setupServe:setupServe,awardPoint:awardPoint,executeShot:executeShot,setCameraMode:setCameraMode,cycleCameraMode:cycleCameraMode};
-var lastT=performance.now(),_fpsEMA=16,_qTimer=0;
+var lastT=performance.now(),_fpsEMA=16,_qTimer=0,_goodQ=0,_shed=false;
 function loop(now){
  requestAnimationFrame(loop);
  var rawDt=now-lastT;
  var dt=Math.min(.1,rawDt/1000);lastT=now;
  /* adaptive resolution: keep phones smooth, restore sharpness when headroom returns */
- if(rawDt>0&&rawDt<250){_fpsEMA=_fpsEMA*.95+rawDt*.05;_qTimer+=rawDt;
-  if(_qTimer>1600&&renderer&&S.quality==="pretty"){ _qTimer=0;
-   var cur=renderer.getPixelRatio(),cap=Math.min(devicePixelRatio||1,(_prCap>0?_prCap:2));if(!isFinite(cur)||cur<=0){renderer.setPixelRatio(1);cur=1;}
-   if(_fpsEMA>24&&cur>1)renderer.setPixelRatio(Math.max(1,cur-.25));
-   else if(_fpsEMA<15.5&&cur<cap)renderer.setPixelRatio(Math.min(cap,cur+.25));}}
+ if(rawDt>0&&rawDt<250){_fpsEMA=_fpsEMA*.92+rawDt*.08;_qTimer+=rawDt;
+  if(_qTimer>900&&renderer&&S.quality!=="fast"){ _qTimer=0;
+   var tierCap=S.quality==="ultra"?1.75:S.quality==="medium"?1.25:1.5;
+   var cur=renderer.getPixelRatio(),cap=Math.min(devicePixelRatio||1,tierCap,(_prCap>0?_prCap:tierCap));
+   if(!isFinite(cur)||cur<=0){renderer.setPixelRatio(1);cur=1;}
+   if(_fpsEMA>19){_goodQ=0;
+    if(cur>.85)renderer.setPixelRatio(Math.max(.85,cur-.2));
+    else if(!_shed){_shed=true;dirLight.castShadow=false;if(fireflyPoints)fireflyPoints.visible=false;
+     mistPlanes.concat(shafts).forEach(function(m){m.visible=false;});}}
+   else if(_fpsEMA<13.5){if(++_goodQ>=2){_goodQ=0;
+    if(_shed){_shed=false;applyQuality();}
+    else if(cur<cap)renderer.setPixelRatio(Math.min(cap,cur+.15));}}
+   else _goodQ=0;}}
  try{
   if(!S.paused){
    var steps=Math.min(6,Math.max(1,Math.ceil(dt/(1/60))));
