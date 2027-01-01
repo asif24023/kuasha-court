@@ -5141,7 +5141,7 @@ var STR={
   pointYou:"তোমার পয়েন্ট!",pointOpp:"ওর পয়েন্ট",pointP2:"P2-এর পয়েন্ট!",pointP1:"P1-এর পয়েন্ট!",
   inShot:"শটটা কোর্টে পড়েছে",outShot:"বাইরে গেছে!",netShot:"নেটে আটকে গেছে!",winnerShot:"কী শট ছিল!",
   paused:"বিরতি",netCreate:"রুম খোলো",netEnter:"বন্ধুর কোড",netJoin:"রুমে ঢোকো",netWaiting:"এই কোড বন্ধুকে পাঠাও। বন্ধুর জন্য অপেক্ষা…",netConnecting:"কানেক্ট হচ্ছে…",netFail:"সার্ভারে কানেক্ট হলো না। ইন্টারনেট দেখো আর ফাইলটা Chrome-এ খোলো।",netNoRoom:"এই কোডের রুম পাওয়া যায়নি",netBadCode:"৫ সংখ্যার কোড লেখো",netLost:"বন্ধুর সাথে কানেকশন কেটে গেছে",netShare:"লিংক শেয়ার করো",netCopied:"লিংক কপি হয়েছে! বন্ধুকে পাঠাও",netCopyFail:"কপি হলো না — লিংকটা ধরে কপি করো",netJoining:"রুমে ঢুকছি…",netSeekHost:"হোস্টকে খুঁজছি… হোস্ট রুমে থাকলেই ঢুকে যাবে",netRetry:"আবার রুমে ঢোকো",netOwnRoom:"এটা তোমার নিজের রুম! এই লিংক বন্ধুকে পাঠাও — বন্ধু খুললেই সরাসরি ঢুকে যাবে।",netJoinAnyway:"তবু এই রুমে ঢোকো",leave:"ম্যাচ ছেড়ে দাও",waitHost:"হোস্টকে জানানো হলো…",resume:"আবার খেলো",howto:"কীভাবে খেলবে",settings:"সেটিংস",endMatch:"ম্যাচ শেষ করো",
-  language:"ভাষা",graphics:"গ্রাফিক্স",sound:"শব্দ",voice:"ধারাভাষ্য",music:"মিউজিক",on:"চালু",off:"বন্ধ",auto:"অটো",fast:"ফাস্ট",pretty:"সুন্দর",
+  language:"ভাষা",graphics:"গ্রাফিক্স",sound:"শব্দ",voice:"ধারাভাষ্য",music:"মিউজিক",camMotion:"ক্যামেরা মুভমেন্ট",on:"চালু",off:"বন্ধ",auto:"অটো",fast:"ফাস্ট",pretty:"সুন্দর",
   close:"বন্ধ করো",leaderboard:"লিডারবোর্ড",profile:"প্রোফাইল",rating:"রেটিং",rank:"র্যাংক",
   wins:"জয়",losses:"হার",chaWon:"জেতা চা",chaLost:"খাওয়ানো চা",yourName:"তোমার নাম",save:"সেভ করো",saved:"সেভ হয়েছে",
   hardLocked:"আগে মাঝারিতে হারাও, তারপর কঠিন খুলবে",hardUnlocked:"কঠিন মোড খুলে গেছে!",
@@ -5187,7 +5187,7 @@ var STR={
   pointYou:"Your point!",pointOpp:"Their point",pointP2:"P2's point!",pointP1:"P1's point!",
   inShot:"It landed in",outShot:"That's out!",netShot:"Into the net!",winnerShot:"What a shot!",
   paused:"Paused",netCreate:"Create room",netEnter:"Friend's code",netJoin:"Join room",netWaiting:"Send this code to your friend. Waiting…",netConnecting:"Connecting…",netFail:"Could not reach the server. Check internet and open the file in Chrome.",netNoRoom:"No room with that code",netBadCode:"Enter the 5-digit code",netLost:"Connection to your friend was lost",netShare:"Share join link",netCopied:"Link copied! Send it to your friend",netCopyFail:"Copy failed — long-press the link to copy",netJoining:"Joining room…",netSeekHost:"Looking for the host… you will enter as soon as the host is in the room",netRetry:"Join the room again",netOwnRoom:"This is your own room! Send this link to your friend — opening it joins directly.",netJoinAnyway:"Join this room anyway",leave:"Leave match",waitHost:"Rematch requested…",resume:"Resume",howto:"How to play",settings:"Settings",endMatch:"End match",
-  language:"Language",graphics:"Graphics",sound:"Sound",voice:"Commentary",music:"Music",on:"On",off:"Off",auto:"Auto",fast:"Fast",pretty:"Pretty",
+  language:"Language",graphics:"Graphics",sound:"Sound",voice:"Commentary",music:"Music",camMotion:"Camera motion",on:"On",off:"Off",auto:"Auto",fast:"Fast",pretty:"Pretty",
   close:"Close",leaderboard:"Leaderboard",profile:"Profile",rating:"Rating",rank:"Rank",
   wins:"Wins",losses:"Losses",chaWon:"Cha won",chaLost:"Cha bought",yourName:"Your name",save:"Save",saved:"Saved",
   hardLocked:"Beat them on Normal first to unlock Hard",hardUnlocked:"Hard mode unlocked!",
@@ -5216,13 +5216,13 @@ var LOCK_ICON='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"
 
 /* ================= STATE ================= */
 var S={
- lang:"bn", sound:true, voice:true, music:true, graphics:"auto", quality:"pretty",
+ lang:"bn", sound:true, voice:true, music:true, camMotion:true, graphics:"auto", quality:"pretty",
  charIdx:0, botIdx:0, arenaIdx:0, difficulty:"normal",
  profileName:"", rating:1000, wins:0, losses:0, chaWon:0, chaLost:0,
  unlockedHard:{}, botLevel:0, beatenBots:{}, mode:"menu", paused:false, modalReturn:null
 };
 var SAVE_KEY="kuasha-court-v1";
-var SAVE_FIELDS=["lang","sound","voice","music","graphics","charIdx","botIdx","arenaIdx","difficulty","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
+var SAVE_FIELDS=["lang","sound","voice","music","camMotion","graphics","charIdx","botIdx","arenaIdx","difficulty","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
 S.streak=0;S.bestStreak=0;S.bestRally=0;
 function saveGame(){
  try{var o={};SAVE_FIELDS.forEach(function(k){o[k]=S[k];});localStorage.setItem(SAVE_KEY,JSON.stringify(o));}catch(e){}
@@ -5522,6 +5522,9 @@ function showSettings(fromPause){
   +'<div class="set-label">'+t("music")+'</div><div class="seg" id="segMusic">'
   +'<button data-v="on" class="'+(S.music?"sel":"")+'">'+t("on")+'</button>'
   +'<button data-v="off" class="'+(!S.music?"sel":"")+'">'+t("off")+'</button></div>'
+  +'<div class="set-label">'+t("camMotion")+'</div><div class="seg" id="segCam">'
+  +'<button data-v="on" class="'+(S.camMotion?"sel":"")+'">'+t("on")+'</button>'
+  +'<button data-v="off" class="'+(!S.camMotion?"sel":"")+'">'+t("off")+'</button></div>'
   +'<button class="row-btn rb-yellow" id="mHowto">'+t("howto")+'</button>'
   +'<button class="row-btn rb-ghost" id="mClose">'+t("close")+'</button>');
  $("segLang").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.lang=b.dataset.v;SFX.click();renderMenu();refreshHUDText();showSettings(fromPause);};});
@@ -5529,6 +5532,7 @@ function showSettings(fromPause){
  $("segSound").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.sound=b.dataset.v==="on";if(!S.sound)voiceStop();audioInit();musicStart();musicSync();SFX.click();updateSoundIcons();saveGame();showSettings(fromPause);};});
  $("segVoice").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.voice=b.dataset.v==="on";if(!S.voice)voiceStop();audioInit();musicStart();SFX.click();saveGame();showSettings(fromPause);if(S.voice)speak("welcome",true,0);};});
  $("segMusic").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.music=b.dataset.v==="on";audioInit();musicStart();musicSync();SFX.click();saveGame();showSettings(fromPause);};});
+ $("segCam").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.camMotion=b.dataset.v==="on";SFX.click();saveGame();showSettings(fromPause);};});
  $("mHowto").onclick=function(){SFX.click();showTutorial(fromPause);};
  $("mClose").onclick=function(){SFX.click();if(fromPause)showPause();else closeModal();};
 }
@@ -5854,7 +5858,7 @@ function guestShot(type,aim){
 }
 
 /* --- shareable join link: ?room=CODE --- */
-function roomLink(){return location.origin+location.pathname+"?v=8&room="+NET.code;}
+function roomLink(){return location.origin+location.pathname+"?v=9&room="+NET.code;}
 function showShareLink(){
  var w=$("netShareWrap"),inp=$("netLink");
  if(w&&inp&&NET.code){inp.value=roomLink();w.style.display="block";}
@@ -6850,7 +6854,7 @@ function netHeightAt(from,v0){
 var actorA,actorB;
 var G={state:"menu",mode:"bot",scoreA:0,scoreB:0,server:1,rally:0,timer:0,
  vel:new THREE.Vector3(),lastHitter:0,shotType:"",landing:{x:0,z:3},ttl:0,
- shake:0,crowdExcite:0,pointReason:"",hintCd:0,firstRally:true,serveTimer:0,ratingDelta:0};
+ shake:0,crowdExcite:0,pointReason:"",hintCd:0,firstRally:true,serveTimer:0,ratingDelta:0,camPunch:0,camDive:0,camDiveX:0};
 var joyVec={1:{x:0,y:0},2:{x:0,y:0}},lastAim={1:{x:0,y:0},2:{x:0,y:0}},keysDown={};
 var reducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function other(a){return a===actorA?actorB:actorA;}
@@ -7537,32 +7541,102 @@ function update(dt){
  });
  if(fogPoints)fogPoints.position.x=Math.sin(time*.07)*.8;
  mistPlanes.forEach(function(m){m.position.x=m.userData.x+Math.sin(time*.11+m.userData.ph)*1.3;});
- /* camera */
+ /* camera — Foggy Smash framing: portrait behind-player elevated angle, player
+    lower-centre, opponent far side; closer at serve/near action, wider (whole
+    court + lamps + fairy lights) on deep returns, slight pan follow. No orbit
+    or big zoom punches — Foggy does not do those. */
  var portrait=camera.aspect<.85;
+ var cu=camera.userData;
+ if(cu.cx===undefined){cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
+  cu.lx=0;cu.ly=.8;cu.lz=-2;cu.pSmashA=0;cu.pSmashB=0;cu.pDiveA=0;cu.pDiveB=0;}
  if(G.state==="menu"){
   camera.position.set(Math.sin(time*.14)*1.7,6.7,14.4);
   camera.lookAt(0,1.05,-2.6);
+  cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
+  cu.lx=0;cu.ly=1.05;cu.lz=-2.6;
  }else{
+  var motion=(S.camMotion&&!reducedMotion)?1:0;
   var baseY=portrait?8.9:7.1,baseZ=portrait?13.9:12.3;
   if(G.mode==="watch"){baseY+=.7;baseZ+=.8;}
-  /* dynamic framing: closer on serve/near action, wider on deep returns */
-  var depthF=clamp((Math.abs(shuttle.position.z)-2.5)/5,0,1);
-  if(G.state==="serve")depthF=.12;
-  var tY=baseY-.85+depthF*1.15,tZ=baseZ-1.15+depthF*1.55;
-  if(camera.userData.cy===undefined){camera.userData.cy=tY;camera.userData.cz=tZ;}
-  camera.userData.cy=lerp(camera.userData.cy,tY,Math.min(1,dt*2.2));
-  camera.userData.cz=lerp(camera.userData.cz,tZ,Math.min(1,dt*2.2));
-  var cx=actorA.pos.x*.3+shuttle.position.x*.16;
-  camera.position.set(cx+(Math.random()-.5)*G.shake,camera.userData.cy+(Math.random()-.5)*G.shake,camera.userData.cz);
-  camera.lookAt(cx*.55,.65,-1.9+depthF*.5);
+  /* event edges (works for human, AI and online guest alike): a smash gets a
+     very slight push-in, a dive a slight side shift — Foggy-scale, not cinema */
+  function camEdge(actor,pKey){
+   var sm=(actor.swingType==="smash"&&actor.swingT>.88)?1:0;
+   var dv=actor.diveT>.88?1:0;
+   if(motion&&sm&&!cu[pKey])G.camPunch=1;
+   if(motion&&dv&&!cu[pKey+"d"]){G.camDive=1;G.camDiveX=actor.pos.x;}
+   cu[pKey]=sm;cu[pKey+"d"]=dv;
+  }
+  camEdge(actorA,"pSmashA");camEdge(actorB,"pSmashB");
+  G.camPunch=Math.max(0,(G.camPunch||0)-dt*2.4);
+  G.camDive=Math.max(0,(G.camDive||0)-dt*1.7);
+  var punchEnv=motion*Math.sin(clamp(1-G.camPunch,0,1)*Math.PI);
+  var diveEnv=motion*Math.sin(clamp(1-G.camDive,0,1)*Math.PI);
+  var depthF=clamp((Math.abs(shuttle.position.z)-2.2)/4.6,0,1);
+  var nearNet=1-clamp(Math.abs(shuttle.position.z)/3.4,0,1);
+  var tY,tZ,tX,lookX,lookY,lookZ;
+  if(G.state==="serve"){
+   /* Foggy serve framing: closer, lower, behind the server; the rally
+      framing then pulls back smoothly once the shuttle is launched */
+   var server=G.server>0?actorA:actorB;
+   if(server===actorA){
+    tY=baseY-(portrait?2.15:1.7)*Math.max(motion,.35);
+    tZ=baseZ-(portrait?2.0:1.7)*Math.max(motion,.35);
+    tX=server.pos.x*.72;
+    lookX=server.pos.x*.3;lookY=.95;lookZ=-3.4;
+   }else{
+    tY=baseY-1.05*Math.max(motion,.35);
+    tZ=baseZ-1.45*Math.max(motion,.35);
+    tX=actorA.pos.x*.3+server.pos.x*.14;
+    lookX=server.pos.x*.32;lookY=.8;lookZ=-3.1;
+   }
+  }else{
+   /* rally/dead/over: depth drives height+distance like Foggy — net play
+      closer+lower, deep returns higher+wider so the whole court reads */
+   tY=baseY-.8+depthF*1.2-nearNet*.5*motion;
+   tZ=baseZ-1.05+depthF*1.55-nearNet*.65*motion;
+   tX=actorA.pos.x*.3+shuttle.position.x*.2+actorB.pos.x*.1;
+   lookX=shuttle.position.x*.34+actorB.pos.x*.12;
+   lookY=.62+clamp(shuttle.position.y,0,3)*.1;
+   lookZ=-1.95+depthF*.55-nearNet*.35*motion;
+   if(G.state==="dead"||G.state==="over"){
+    /* point end: settle a touch closer toward the winner, no orbit */
+    var winA=G.lastWinner>0?actorA:actorB;
+    var settle=motion*.55;
+    tY-=settle*.7;tZ-=settle*1.1;
+    tX=lerp(tX,winA.pos.x*.45,.5*motion);
+    lookX=lerp(lookX,winA.pos.x*.55,.55*motion);
+    lookY=lerp(lookY,.9,.5*motion);
+    lookZ=lerp(lookZ,winA.pos.z*.42,.5*motion);
+   }
+  }
+  /* slight smash push-in + dive side shift, both small and brief */
+  tZ-=punchEnv*.55;tY-=punchEnv*.18;
+  tX+=(G.camDiveX>=0?1:-1)*diveEnv*.55;tY-=diveEnv*.22;
+  lookX+=G.camDiveX*.16*diveEnv;
+  /* smooth everything — Foggy framing glides, never jumps */
+  var kPos=Math.min(1,dt*(G.state==="serve"?5:3.6));
+  var kLook=Math.min(1,dt*4.6);
+  cu.cx=lerp(cu.cx,tX,kPos);cu.cy=lerp(cu.cy,tY,kPos);cu.cz=lerp(cu.cz,tZ,kPos);
+  cu.lx=lerp(cu.lx,lookX,kLook);cu.ly=lerp(cu.ly,lookY,kLook);cu.lz=lerp(cu.lz,lookZ,kLook);
+  camera.position.set(cu.cx+(Math.random()-.5)*G.shake,
+                      cu.cy+(Math.random()-.5)*G.shake,cu.cz);
+  camera.lookAt(cu.lx,cu.ly,cu.lz);
+  /* FOV: Foggy-like constant; only a whisper of zoom on smash */
+  var baseFov=camera.aspect<.8?60:camera.aspect<1.2?54:49;
+  var tFov=baseFov-punchEnv*2.5;
+  if(Math.abs(camera.fov-tFov)>.02){
+   camera.fov=lerp(camera.fov,tFov,Math.min(1,dt*7));
+   camera.updateProjectionMatrix();
+  }
  }
  /* safety clamp: camera can never go under/inside the floor, above the hall roof,
     or to a NaN position — whatever state/shake/resize produced it */
  if(!isFinite(camera.position.x)||!isFinite(camera.position.y)||!isFinite(camera.position.z))
   camera.position.set(0,8.9,13.9);
- camera.position.x=clamp(camera.position.x,-3.2,3.2);
+ camera.position.x=clamp(camera.position.x,-3.4,3.4);
  camera.position.y=clamp(camera.position.y,3.2,9.9);
- camera.position.z=clamp(camera.position.z,10.5,15.2);
+ camera.position.z=clamp(camera.position.z,9.9,15.2);
 }
 /* ================= INPUT ================= */
 function setupJoystick(el,player){
@@ -7671,7 +7745,7 @@ wireUI();
 setTimeout(autoJoinFromLink,600); /* let the first frames render before joining */
 refreshHUDText();
 window.__game={G:G,S:S,MUS:MUS,VO:VO,setMusic:setMusic,speak:speak,startMatch:startMatch,quitToMenu:quitToMenu,
- humanAttempt:humanAttempt,actorA:actorA,actorB:actorB};
+ humanAttempt:humanAttempt,actorA:actorA,actorB:actorB,camera:camera,setupServe:setupServe,awardPoint:awardPoint,executeShot:executeShot};
 var lastT=performance.now(),_fpsEMA=16,_qTimer=0,_prCap=2;
 function loop(now){
  requestAnimationFrame(loop);
