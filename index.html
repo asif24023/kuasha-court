@@ -5858,7 +5858,7 @@ function guestShot(type,aim){
 }
 
 /* --- shareable join link: ?room=CODE --- */
-function roomLink(){return location.origin+location.pathname+"?v=9&room="+NET.code;}
+function roomLink(){return location.origin+location.pathname+"?v=10&room="+NET.code;}
 function showShareLink(){
  var w=$("netShareWrap"),inp=$("netLink");
  if(w&&inp&&NET.code){inp.value=roomLink();w.style.display="block";}
@@ -6001,8 +6001,8 @@ function initScene(){
  scene=new THREE.Scene();
  scene.background=new THREE.Color(0x14201c);
  scene.fog=new THREE.FogExp2(0x1c2622,.03);
- camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.1,120);
- camera.position.set(0,6.4,14);
+ camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,120);
+ camera.position.set(0,11.4,18.6);
  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
  renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -6177,7 +6177,7 @@ function toyToRealTick(t){
 function onResize(){
  if(!renderer)return;
  camera.aspect=innerWidth/innerHeight;
- camera.fov=camera.aspect<.8?60:camera.aspect<1.2?54:49;
+ camera.fov=camera.aspect<.8?58:camera.aspect<1.2?52:47;
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 }
@@ -7541,23 +7541,26 @@ function update(dt){
  });
  if(fogPoints)fogPoints.position.x=Math.sin(time*.07)*.8;
  mistPlanes.forEach(function(m){m.position.x=m.userData.x+Math.sin(time*.11+m.userData.ph)*1.3;});
- /* camera — Foggy Smash framing: portrait behind-player elevated angle, player
-    lower-centre, opponent far side; closer at serve/near action, wider (whole
-    court + lamps + fairy lights) on deep returns, slight pan follow. No orbit
-    or big zoom punches — Foggy does not do those. */
+ /* camera — Foggy Smash framing ratio (v10 zoom fix): WIDE behind-player
+    elevated angle. Whole court + both players + surroundings read at once,
+    player small in lower third, environment above. Dynamic angle change is
+    subtle only — never zoom in so far the game becomes unplayable. */
  var portrait=camera.aspect<.85;
  var cu=camera.userData;
  if(cu.cx===undefined){cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
   cu.lx=0;cu.ly=.8;cu.lz=-2;cu.pSmashA=0;cu.pSmashB=0;cu.pDiveA=0;cu.pDiveB=0;}
  if(G.state==="menu"){
-  camera.position.set(Math.sin(time*.14)*1.7,6.7,14.4);
-  camera.lookAt(0,1.05,-2.6);
+  camera.position.set(Math.sin(time*.14)*1.7,9.6,19.2);
+  camera.lookAt(0,1.0,-2.2);
   cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
-  cu.lx=0;cu.ly=1.05;cu.lz=-2.6;
+  cu.lx=0;cu.ly=1.0;cu.lz=-2.2;
  }else{
   var motion=(S.camMotion&&!reducedMotion)?1:0;
-  var baseY=portrait?8.9:7.1,baseZ=portrait?13.9:12.3;
-  if(G.mode==="watch"){baseY+=.7;baseZ+=.8;}
+  var inHall=ARENAS[S.arenaIdx]&&ARENAS[S.arenaIdx].id==="hall";
+  /* Foggy-wide base: far back + high, whole court in frame */
+  var baseY=portrait?11.4:9.4,baseZ=portrait?18.6:16.4;
+  if(inHall){baseY=Math.min(baseY,9.55);baseZ+=1.2;}
+  if(G.mode==="watch"){baseY+=.5;baseZ+=.8;}
   /* event edges (works for human, AI and online guest alike): a smash gets a
      very slight push-in, a dive a slight side shift — Foggy-scale, not cinema */
   function camEdge(actor,pKey){
@@ -7576,43 +7579,42 @@ function update(dt){
   var nearNet=1-clamp(Math.abs(shuttle.position.z)/3.4,0,1);
   var tY,tZ,tX,lookX,lookY,lookZ;
   if(G.state==="serve"){
-   /* Foggy serve framing: closer, lower, behind the server; the rally
-      framing then pulls back smoothly once the shuttle is launched */
+   /* serve framing stays WIDE like Foggy — only a whisper closer/lower,
+      whole court still in frame; rally framing glides from there */
    var server=G.server>0?actorA:actorB;
    if(server===actorA){
-    tY=baseY-(portrait?2.15:1.7)*Math.max(motion,.35);
-    tZ=baseZ-(portrait?2.0:1.7)*Math.max(motion,.35);
-    tX=server.pos.x*.72;
-    lookX=server.pos.x*.3;lookY=.95;lookZ=-3.4;
+    tY=baseY-.85*Math.max(motion,.35);
+    tZ=baseZ-1.0*Math.max(motion,.35);
+    tX=server.pos.x*.55;
+    lookX=server.pos.x*.25;lookY=.9;lookZ=-2.6;
    }else{
-    tY=baseY-1.05*Math.max(motion,.35);
-    tZ=baseZ-1.45*Math.max(motion,.35);
-    tX=actorA.pos.x*.3+server.pos.x*.14;
-    lookX=server.pos.x*.32;lookY=.8;lookZ=-3.1;
+    tY=baseY-.45*Math.max(motion,.35);
+    tZ=baseZ-.6*Math.max(motion,.35);
+    tX=actorA.pos.x*.25+server.pos.x*.12;
+    lookX=server.pos.x*.28;lookY=.85;lookZ=-2.5;
    }
   }else{
-   /* rally/dead/over: depth drives height+distance like Foggy — net play
-      closer+lower, deep returns higher+wider so the whole court reads */
-   tY=baseY-.8+depthF*1.2-nearNet*.5*motion;
-   tZ=baseZ-1.05+depthF*1.55-nearNet*.65*motion;
-   tX=actorA.pos.x*.3+shuttle.position.x*.2+actorB.pos.x*.1;
-   lookX=shuttle.position.x*.34+actorB.pos.x*.12;
-   lookY=.62+clamp(shuttle.position.y,0,3)*.1;
-   lookZ=-1.95+depthF*.55-nearNet*.35*motion;
+   /* rally/dead/over: subtle depth drift only, always wide */
+   tY=baseY-.35+depthF*.6-nearNet*.25*motion;
+   tZ=baseZ-.5+depthF*.8-nearNet*.3*motion;
+   tX=actorA.pos.x*.26+shuttle.position.x*.16+actorB.pos.x*.08;
+   lookX=shuttle.position.x*.3+actorB.pos.x*.1;
+   lookY=.7+clamp(shuttle.position.y,0,3)*.08;
+   lookZ=-1.7+depthF*.4-nearNet*.2*motion;
    if(G.state==="dead"||G.state==="over"){
-    /* point end: settle a touch closer toward the winner, no orbit */
+    /* point end: settle a touch toward the winner, no orbit, stays wide */
     var winA=G.lastWinner>0?actorA:actorB;
-    var settle=motion*.55;
-    tY-=settle*.7;tZ-=settle*1.1;
-    tX=lerp(tX,winA.pos.x*.45,.5*motion);
-    lookX=lerp(lookX,winA.pos.x*.55,.55*motion);
+    var settle=motion*.35;
+    tY-=settle*.5;tZ-=settle*.7;
+    tX=lerp(tX,winA.pos.x*.4,.5*motion);
+    lookX=lerp(lookX,winA.pos.x*.5,.55*motion);
     lookY=lerp(lookY,.9,.5*motion);
-    lookZ=lerp(lookZ,winA.pos.z*.42,.5*motion);
+    lookZ=lerp(lookZ,winA.pos.z*.4,.5*motion);
    }
   }
   /* slight smash push-in + dive side shift, both small and brief */
-  tZ-=punchEnv*.55;tY-=punchEnv*.18;
-  tX+=(G.camDiveX>=0?1:-1)*diveEnv*.55;tY-=diveEnv*.22;
+  tZ-=punchEnv*.3;tY-=punchEnv*.1;
+  tX+=(G.camDiveX>=0?1:-1)*diveEnv*.45;tY-=diveEnv*.15;
   lookX+=G.camDiveX*.16*diveEnv;
   /* smooth everything — Foggy framing glides, never jumps */
   var kPos=Math.min(1,dt*(G.state==="serve"?5:3.6));
@@ -7623,8 +7625,8 @@ function update(dt){
                       cu.cy+(Math.random()-.5)*G.shake,cu.cz);
   camera.lookAt(cu.lx,cu.ly,cu.lz);
   /* FOV: Foggy-like constant; only a whisper of zoom on smash */
-  var baseFov=camera.aspect<.8?60:camera.aspect<1.2?54:49;
-  var tFov=baseFov-punchEnv*2.5;
+  var baseFov=camera.aspect<.8?58:camera.aspect<1.2?52:47;
+  var tFov=baseFov-punchEnv*1.5;
   if(Math.abs(camera.fov-tFov)>.02){
    camera.fov=lerp(camera.fov,tFov,Math.min(1,dt*7));
    camera.updateProjectionMatrix();
@@ -7633,10 +7635,12 @@ function update(dt){
  /* safety clamp: camera can never go under/inside the floor, above the hall roof,
     or to a NaN position — whatever state/shake/resize produced it */
  if(!isFinite(camera.position.x)||!isFinite(camera.position.y)||!isFinite(camera.position.z))
-  camera.position.set(0,8.9,13.9);
+  camera.position.set(0,11.4,18.6);
  camera.position.x=clamp(camera.position.x,-3.4,3.4);
- camera.position.y=clamp(camera.position.y,3.2,9.9);
- camera.position.z=clamp(camera.position.z,9.9,15.2);
+ /* hall roof beams sit at y=11.1 — cap below them only in the hall */
+ var hallNow=ARENAS[S.arenaIdx]&&ARENAS[S.arenaIdx].id==="hall";
+ camera.position.y=clamp(camera.position.y,3.2,hallNow?9.75:12.6);
+ camera.position.z=clamp(camera.position.z,13.5,21.5);
 }
 /* ================= INPUT ================= */
 function setupJoystick(el,player){
