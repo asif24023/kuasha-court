@@ -62,7 +62,7 @@ h1.title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:clamp(34p
 
 /* arena carousel */
 .carousel{position:relative;margin-top:12px}
-.arena-banner{border-radius:16px;padding:12px 54px;min-height:66px;border:1px solid var(--line);
+.arena-banner{border-radius:16px;padding:12px 18px;min-height:66px;text-align:center;border:1px solid var(--line);
   background:linear-gradient(100deg,#7a4a1e,#3a2a18 60%,#1c2420);transition:background .3s}
 .arena-banner h2{margin:0;font-family:"Baloo Da 2",sans-serif;font-size:23px;line-height:1.1}
 .arena-banner p{margin:1px 0 0;font-size:13.5px;color:#f0dfba}
@@ -74,6 +74,11 @@ h1.title{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:clamp(34p
 .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,243,214,.35);display:block}
 .dots i.on{width:20px;background:var(--cream)}
 .counter{font-size:11.5px;color:#cbbd9c;margin-left:6px;font-variant-numeric:tabular-nums}
+.level-nav{display:flex;align-items:center;gap:10px;margin-top:9px}
+.lvl-btn{width:42px;height:42px;flex:none;border-radius:50%;background:rgba(10,16,13,.65);border:1px solid var(--line);color:var(--cream);font-size:22px;display:grid;place-items:center}
+.lvl-btn:disabled{opacity:.32}
+.lvl-mid{flex:1;text-align:center;font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:17px;color:var(--cream)}
+.lvl-mid .lp-bar{margin-top:5px}
 
 /* selector cards */
 .selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
@@ -420,9 +425,11 @@ body:not(.p2) .cam-btn{left:120px}
 
     <div class="carousel">
       <div class="arena-banner" id="arenaBanner"><h2 id="arenaName"></h2><p id="arenaDesc"></p></div>
-      <button class="arrow prev" id="arenaPrev" aria-label="Previous arena">‹</button>
-      <button class="arrow next" id="arenaNext" aria-label="Next arena">›</button>
-      <div class="dots" id="arenaDots"></div>
+      <div class="level-nav">
+        <button class="lvl-btn" id="lvlPrev" aria-label="Previous level">‹</button>
+        <div class="lvl-mid"><span id="lvlLabel"></span><div class="lp-bar"><div class="lp-fill" id="lvlFill"></div></div></div>
+        <button class="lvl-btn" id="lvlNext" aria-label="Next level">›</button>
+      </div>
     </div>
 
     <div class="selectors">
@@ -434,7 +441,6 @@ body:not(.p2) .cam-btn{left:120px}
       <div>
         <div class="sel-label" id="oppLabel"></div>
         <div class="card" id="botCard"></div>
-        <div class="dots" id="botDots"></div>
       </div>
     </div>
 
@@ -5164,14 +5170,34 @@ var BOTS=[
  {id:"babul",nameBn:"বাবুল ভাই",nameEn:"Babul Bhai",archBn:"পাড়ার পুরনো সিংহ",archEn:"Old lion of the para",type:"allround",pow:4.5,spd:4,tec:4,rating:1450,kit:0xc9a227,kit2:0x2b1d12,skin:0x8a5636,cap:0x2b1d12,scarf:0xb03a2e,build:1.08},
  {id:"raja",nameBn:"কুয়াশার রাজা",nameEn:"Kuashar Raja",archBn:"শীতের রাতের শেষ বস",archEn:"Final boss of winter nights",type:"boss",pow:5,spd:4.5,tec:5,rating:1520,kit:0x101418,kit2:0x6c3df4,skin:0x9c6642,cap:0x101418,scarf:0xffd23e,build:1.05}
 ];
+/* 10 places, one per 3 levels (30 levels). scene reuses lane/field/hall
+   scenery groups with new colours only — no extra draw calls. */
 var ARENAS=[
- {id:"lane",nameBn:"হেমায়েতপুর গলি",nameEn:"Hemayetpur Lane",descBn:"দুই পাশে বাড়ি, মাঝখানে কুয়াশা আর চা",descEn:"Houses both sides, fog and tea in between",
+ {id:"lane",scene:"lane",nameBn:"হেমায়েতপুর গলি",nameEn:"Hemayetpur Lane",descBn:"ঢাকা · দুই পাশে বাড়ি, মাঝখানে কুয়াশা আর চা",descEn:"Dhaka · houses both sides, fog and tea in between",
   grad:"linear-gradient(100deg,#8a5220,#3a2a18 60%,#1c2420)",court:0xc79a63,apron:0xa37f52,ground:0x4a3d2c,fog:0x1c2622,fogD:.042,sky:0x14201c,light:0xffd9a0},
- {id:"field",nameBn:"আলমনগর মাঠ",nameEn:"Alamnagar Field",descBn:"খোলা মাঠ, ফ্লাডলাইট আর গাছের সারি",descEn:"Open field, floodlights and tree lines",
+ {id:"shibganj",scene:"lane",nameBn:"শিবগঞ্জের গলি",nameEn:"Shibganj Lane",descBn:"চাপাইনবাবগঞ্জ · পুরনো গলি, চায়ের দোকানের আলো",descEn:"Chapainawabganj · old lane, tea-stall lights",
+  grad:"linear-gradient(100deg,#7a3a1c,#40240f 60%,#201a14)",court:0xbf8a52,apron:0x96703f,ground:0x453322,fog:0x241c14,fogD:.046,sky:0x1a140e,light:0xffc27a},
+ {id:"kalinagar",scene:"field",nameBn:"কালিনগর আমবাগান",nameEn:"Kalinagar Mango Grove",descBn:"চাপাইনবাবগঞ্জ · আমগাছের ছায়ায় শীতের কোর্ট",descEn:"Chapainawabganj · winter court under mango trees",
+  grad:"linear-gradient(100deg,#14532d,#1c3a24 60%,#101c14)",court:0x1d7a4a,apron:0x5f7a44,ground:0x2a3d24,fog:0x16241a,fogD:.026,sky:0x0e1e16,light:0xd8f2c8},
+ {id:"mahananda",scene:"field",nameBn:"মহানন্দা নদীর পাড়",nameEn:"Mahananda River Bank",descBn:"চাপাইনবাবগঞ্জ · নদীর হাওয়া আর ঘন কুয়াশা",descEn:"Chapainawabganj · river breeze and thick fog",
+  grad:"linear-gradient(100deg,#0e4a5a,#12303e 60%,#0e1a22)",court:0x2a7a8a,apron:0x8a8a6b,ground:0x33413a,fog:0x1a2c33,fogD:.05,sky:0x0e1e28,light:0xbfe3ff},
+ {id:"sonamasjid",scene:"field",nameBn:"সোনামসজিদ প্রাঙ্গণ",nameEn:"Sonamasjid Grounds",descBn:"চাপাইনবাবগঞ্জ · ঐতিহাসিক মসজিদের পাশের মাঠ",descEn:"Chapainawabganj · field beside the historic mosque",
+  grad:"linear-gradient(100deg,#8a6a1c,#4a3a14 60%,#221c10)",court:0xc2a15a,apron:0x9a8552,ground:0x4d4230,fog:0x2a2416,fogD:.03,sky:0x1e1a10,light:0xffe0a0},
+ {id:"field",scene:"field",nameBn:"আলমনগর মাঠ",nameEn:"Alamnagar Field",descBn:"ঢাকা · খোলা মাঠ, ফ্লাডলাইট আর গাছের সারি",descEn:"Dhaka · open field, floodlights and tree lines",
   grad:"linear-gradient(100deg,#0e5a4e,#123a30 60%,#101c18)",court:0x176b4a,apron:0x6b7a52,ground:0x2c3a2a,fog:0x16241f,fogD:.022,sky:0x10201e,light:0xe8f2ff},
- {id:"hall",nameBn:"টিনের চালের হল",nameEn:"Tin-Roof Hall",descBn:"ভেতরে গরম আলো, বাইরে শীতের রাত",descEn:"Warm light inside, winter night outside",
+ {id:"dhanmondi",scene:"field",nameBn:"ধানমন্ডি লেক পাড়",nameEn:"Dhanmondi Lake Side",descBn:"ঢাকা · লেকের পাড়ে সন্ধ্যার আলো আর কুয়াশা",descEn:"Dhaka · evening lights and fog by the lake",
+  grad:"linear-gradient(100deg,#0d5a52,#103a38 60%,#0e1c1e)",court:0x1a8a7a,apron:0x6b8a6e,ground:0x2c3e34,fog:0x16302e,fogD:.036,sky:0x0e2226,light:0xc8f2e0},
+ {id:"purandhaka",scene:"lane",nameBn:"পুরান ঢাকার ছাদ",nameEn:"Old Dhaka Rooftop",descBn:"ঢাকা · ছাদের উপর ঘুড়ি, কুয়াশা আর চা",descEn:"Dhaka · kites, fog and cha on the rooftop",
+  grad:"linear-gradient(100deg,#8a2e3a,#4a1c24 60%,#201418)",court:0xb87355,apron:0x8f6a52,ground:0x4a352c,fog:0x2a1c20,fogD:.038,sky:0x1c1218,light:0xffb98a},
+ {id:"hatirjheel",scene:"lane",nameBn:"হাতিরঝিল পাড়",nameEn:"Hatirjheel Side",descBn:"ঢাকা · ঝিলের ধারে রঙিন আলোর রাত",descEn:"Dhaka · colourful lights by the lake at night",
+  grad:"linear-gradient(100deg,#1c3a8a,#16244a 60%,#0e1424)",court:0x2a5aa8,apron:0x5a6a8a,ground:0x2c3444,fog:0x16203a,fogD:.034,sky:0x0c1428,light:0xa8c8ff},
+ {id:"duhall",scene:"hall",nameBn:"ঢাকা বিশ্ববিদ্যালয় হল",nameEn:"Dhaka University Hall",descBn:"ঢাকা · ফাইনাল লেভেল — ইনডোর হলের গরম আলো",descEn:"Dhaka · final levels, warm indoor hall light",
   grad:"linear-gradient(100deg,#7a2e4a,#3a1c2a 60%,#1c1a24)",court:0x1a4a6b,apron:0x7a6a52,ground:0x33291f,fog:0x201a20,fogD:.013,sky:0x181420,light:0xffc98a}
 ];
+var MAX_LEVEL=30; /* full level system: level 1..30, place changes every 3 levels */
+function levelBotIdx(lv){return lv>24?6+(lv-25):(lv-1)%BOTS.length;} /* final 6 = strongest six, boss last */
+function levelArenaIdx(lv){return Math.min(ARENAS.length-1,Math.floor((lv-1)/3));}
+function levelRating(lv){return BOTS[levelBotIdx(lv)].rating+(lv>24?330:Math.floor((lv-1)/BOTS.length)*220);}
 var STR={
  bn:{title:"কুয়াশা কোর্ট",tagline:"কুয়াশা, গরম চা আর শীতের রাতের লড়াই!",move:"নড়াচড়া",shots:"শট",
   legendNote:"স্টিকের দিকে নিশানা করো · রিং বন্ধ হওয়ার মুহূর্তে মারো · Esc চাপলে বিরতি",
@@ -5182,7 +5208,7 @@ var STR={
   serveYou:"তোমার সার্ভ — উঁচু, শর্ট বা ফ্ল্যাট",serveP2:"P2-এর সার্ভ — উঁচু, শর্ট বা ফ্ল্যাট",serveBot:"প্রতিপক্ষ সার্ভ করছে…",
   hintRing:"রিংয়ের কাছে যাও, রিং বন্ধ হলেই মারো!",hintSmash:"স্ম্যাশ আসছে — ডাইভ করো!",hintDrop:"ও পেছনে আছে — ড্রপ মারো!",
   hintAim:"স্টিক ধরে দিকে নিশানা করো",
-  level:"লেভেল",levelCleared:"লেভেল পার",levelLocked:"আগের লেভেল জিতলে এই বট খুলবে",levelUnlocked:"নতুন লেভেল খুলে গেছে!",coachServe:"সার্ভ: ক্লিয়ার উঁচু · ড্রপ শর্ট · স্ম্যাশ ফ্ল্যাট",coachReceive:"মাঝখানে থাকো, রিং দেখলেই সেদিকে দৌড়াও",
+  level:"লেভেল",levelCleared:"লেভেল পার",levelLocked:"আগের লেভেল জিতলে পরের লেভেল খুলবে",levelUnlocked:"নতুন লেভেল খুলে গেছে!",nextLevel:"পরের লেভেল খেলো",allLevelsDone:"সব লেভেল শেষ! তুমিই কুয়াশার রাজা 👑",place:"জায়গা",coachServe:"সার্ভ: ক্লিয়ার উঁচু · ড্রপ শর্ট · স্ম্যাশ ফ্ল্যাট",coachReceive:"মাঝখানে থাকো, রিং দেখলেই সেদিকে দৌড়াও",
   coachRing:"রিংয়ের কাছে যাও — রিং বন্ধ হলেই মারো!",coachReady:"ভালো শট! মাঝখানে ফিরে পরেরটার জন্য তৈরি থাকো",
   coachSmash:"স্ম্যাশ আসছে — ডাইভ বোতাম চাপো!",nowCue:"এখনই মারো!",gamePoint:"গেম পয়েন্ট!",
   serveFaultWhy:"সার্ভ নেটে আটকালো — পরেরবার একটু উঁচু করে মারো",
@@ -5230,7 +5256,7 @@ var STR={
   serveYou:"Your serve — high, short or flat",serveP2:"P2 to serve — high, short or flat",serveBot:"Opponent is serving…",
   hintRing:"Run to the ring, hit as it closes!",hintSmash:"Smash incoming — dive!",hintDrop:"They're deep — play the drop!",
   hintAim:"Hold the stick to aim your shot",
-  level:"Level",levelCleared:"levels cleared",levelLocked:"Beat the previous level to unlock this bot",levelUnlocked:"New level unlocked!",coachServe:"Serve: Clear high · Drop short · Smash flat",coachReceive:"Stay central — run to the ring when it shows",
+  level:"Level",levelCleared:"levels cleared",levelLocked:"Beat the previous level to unlock the next",levelUnlocked:"New level unlocked!",nextLevel:"Play next level",allLevelsDone:"All levels cleared! You are the Fog King 👑",place:"Place",coachServe:"Serve: Clear high · Drop short · Smash flat",coachReceive:"Stay central — run to the ring when it shows",
   coachRing:"Get to the ring — hit as it closes!",coachReady:"Nice! Back to centre, ready for the next one",
   coachSmash:"Smash incoming — tap Dive!",nowCue:"NOW!",gamePoint:"Game point!",
   serveFaultWhy:"Serve caught the net — lift it a little higher next time",
@@ -5283,13 +5309,13 @@ var LOCK_ICON='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"
 /* ================= STATE ================= */
 var S={
  lang:"bn", sound:true, volume:1, voice:true, music:true, camMotion:true, camMode:"classic", graphics:"auto", quality:"medium", perfV15:0,
- charIdx:0, botIdx:0, arenaIdx:0, difficulty:"normal",
+ charIdx:0, botIdx:0, arenaIdx:0, difficulty:"normal", level:1, levelUnlocked:1, beatenLevels:{},
  profileName:"", rating:1000, wins:0, losses:0, chaWon:0, chaLost:0,
  unlockedHard:{}, botLevel:0, beatenBots:{}, mode:"menu", paused:false, modalReturn:null
 };
 var SAVE_KEY="kuasha-court-v1";
 var CAM_MODES=["classic","action","side","cinematic","top","orbit"];
-var SAVE_FIELDS=["lang","sound","volume","voice","music","camMotion","camMode","graphics","perfV15","charIdx","botIdx","arenaIdx","difficulty","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
+var SAVE_FIELDS=["lang","sound","volume","voice","music","camMotion","camMode","graphics","perfV15","charIdx","botIdx","arenaIdx","difficulty","level","levelUnlocked","beatenLevels","profileName","rating","wins","losses","chaWon","chaLost","unlockedHard","botLevel","beatenBots","streak","bestStreak","bestRally"];
 S.streak=0;S.bestStreak=0;S.bestRally=0;
 function saveGame(){
  try{var o={};SAVE_FIELDS.forEach(function(k){o[k]=S[k];});localStorage.setItem(SAVE_KEY,JSON.stringify(o));}catch(e){}
@@ -5298,11 +5324,16 @@ function saveGame(){
  try{
   var o=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!o)return;
   SAVE_FIELDS.forEach(function(k){if(o[k]!==undefined&&typeof o[k]===typeof S[k])S[k]=o[k];});
-  S.charIdx=CHARS[S.charIdx]?S.charIdx:0;S.botIdx=BOTS[S.botIdx]?S.botIdx:0;S.arenaIdx=ARENAS[S.arenaIdx]?S.arenaIdx:0;
+  S.charIdx=CHARS[S.charIdx]?S.charIdx:0;
   if(o.botLevel===undefined){var mx=0;BOTS.forEach(function(b,i){if(S.unlockedHard[b.id]){S.beatenBots[b.id]=true;mx=Math.max(mx,i+1);}});
    S.botLevel=Math.min(BOTS.length-1,Math.max(mx,Math.min(S.wins||0,BOTS.length-1)));}
   S.botLevel=Math.max(0,Math.min(BOTS.length-1,S.botLevel|0));
-  if(S.botIdx>S.botLevel)S.botIdx=S.botLevel;
+  /* v16 level system migration: old bot progress becomes unlocked levels */
+  if(o.levelUnlocked===undefined){S.levelUnlocked=Math.min(MAX_LEVEL,(S.botLevel|0)+1);
+   BOTS.forEach(function(b,i){if(S.beatenBots[b.id])S.beatenLevels[i+1]=true;});}
+  S.levelUnlocked=Math.max(1,Math.min(MAX_LEVEL,S.levelUnlocked|0||1));
+  S.level=Math.max(1,Math.min(S.levelUnlocked,S.level|0||S.levelUnlocked));
+  syncLevel();
   if(!STR[S.lang])S.lang="bn";
   if(CAM_MODES.indexOf(S.camMode)<0)S.camMode="classic";
   if(!S.perfV15){if(S.graphics==="pretty"||S.graphics==="ultra")S.graphics="auto";S.perfV15=1;} /* v15: one-time reset of heavy saved tier; user can re-pick */
@@ -5318,7 +5349,12 @@ function bnNum(n){ if(S.lang!=="bn")return String(n); var d="০১২৩৪৫�
 function nameOf(p){return S.lang==="bn"?p.nameBn:p.nameEn;}
 function archOf(p){return S.lang==="bn"?p.archBn:p.archEn;}
 function botUnlocked(i){return i<=S.botLevel;}
-function levelsCleared(){var n=0;BOTS.forEach(function(b){if(S.beatenBots[b.id])n++;});return n;}
+function syncLevel(){ /* bot + place are fixed by the level — no pickers */
+ S.level=Math.max(1,Math.min(MAX_LEVEL,S.level|0||1));
+ S.botIdx=levelBotIdx(S.level);S.arenaIdx=levelArenaIdx(S.level);
+ if(S.difficulty==="hard"&&!S.unlockedHard[BOTS[S.botIdx].id])S.difficulty="normal";
+}
+function levelsCleared(){var n=0;for(var k in S.beatenLevels)if(S.beatenLevels[k])n++;return n;}
 function weakOf(p){var k={defender:"weakDefender",drop:"weakDrop",smasher:"weakSmasher",trickster:"weakTrickster",allround:"weakAllround",boss:"weakBoss"}[p.type]||"weakAllround";return t(k);}
 function rankOf(r){var i=r<1075?0:r<1200?1:r<1330?2:r<1450?3:4;return STR[S.lang].ranks[i];}
 function $(id){return document.getElementById(id);}
@@ -5525,12 +5561,16 @@ function renderMenu(){
   var key=["H","J","K","Space"][i];
   sl.innerHTML+='<div class="sl"><div class="dot '+k+'">'+SHOT_ICONS[k]+'</div><span class="key">'+key+'</span><span>'+t(k)+'</span></div>';
  });
- /* arena */
+ /* place is fixed by level — no location picker */
+ syncLevel();
  var ar=ARENAS[S.arenaIdx];
  $("arenaName").textContent=nameOf(ar);
- $("arenaDesc").textContent=S.lang==="bn"?ar.descBn:ar.descEn;
+ $("arenaDesc").textContent=(S.lang==="bn"?ar.descBn:ar.descEn);
  $("arenaBanner").style.background=ar.grad;
- $("arenaDots").innerHTML=dotsHTML(ARENAS.length,S.arenaIdx);
+ $("lvlLabel").textContent=t("level")+" "+bnNum(S.level)+" / "+bnNum(MAX_LEVEL);
+ $("lvlFill").style.width=Math.round(levelsCleared()/MAX_LEVEL*100)+"%";
+ $("lvlPrev").disabled=S.level<=1;
+ $("lvlNext").disabled=S.level>=S.levelUnlocked;
  /* character card */
  var c=CHARS[S.charIdx];
  $("charCard").innerHTML=
@@ -5541,23 +5581,20 @@ function renderMenu(){
   +'<button class="arrow prev" id="charPrev">‹</button><button class="arrow next" id="charNext">›</button>';
  $("charDots").innerHTML=dotsHTML(CHARS.length,S.charIdx);
  /* bot card */
- var b=BOTS[S.botIdx],hardUnlocked=!!S.unlockedHard[b.id],lvlOpen=botUnlocked(S.botIdx);
- $("botCard").className="card"+(lvlOpen?"":" locked-bot");
+ var b=BOTS[S.botIdx],hardUnlocked=!!S.unlockedHard[b.id],bRating=levelRating(S.level);
+ $("botCard").className="card";
  $("botCard").innerHTML=
   '<div class="portrait">'+portraitSVG(b,S.botIdx+11)+'</div>'
-  +'<div><span class="level-badge">'+t("level")+" "+bnNum(S.botIdx+1)+"/"+bnNum(BOTS.length)+'</span></div>'
+  +'<div><span class="level-badge">'+t("level")+" "+bnNum(S.level)+"/"+bnNum(MAX_LEVEL)+'</span></div>'
   +'<h3>'+nameOf(b)+'</h3><div class="arch">'+archOf(b)+'</div>'
-  +'<div class="level-progress"><div class="lp-bar"><div class="lp-fill" style="width:'+Math.round(levelsCleared()/BOTS.length*100)+'%"></div></div>'
-  +'<div class="lp-txt">'+bnNum(levelsCleared())+"/"+bnNum(BOTS.length)+" "+t("levelCleared")+'</div></div>'
-  +(lvlOpen?"":'<div class="lock-note">🔒 '+t("levelLocked")+'</div>')
+  +'<div class="level-progress"><div class="lp-bar"><div class="lp-fill" style="width:'+Math.round(levelsCleared()/MAX_LEVEL*100)+'%"></div></div>'
+  +'<div class="lp-txt">'+bnNum(levelsCleared())+"/"+bnNum(MAX_LEVEL)+" "+t("levelCleared")+'</div></div>'
   +statRow(t("pow"),b.pow)+statRow(t("spd"),b.spd)+statRow(t("tec"),b.tec)
   +'<div class="weak-tip">🎯 '+weakOf(b)+'</div>'
   +'<div class="diff-row">'
-  +'<button class="diff-btn '+(S.difficulty==="normal"?"sel":"")+'" id="diffNormal"><span>'+t("normal")+'</span><small>'+bnNum(b.rating)+'</small></button>'
-  +'<button class="diff-btn '+(S.difficulty==="hard"?"sel":"")+(hardUnlocked?"":" locked")+'" id="diffHard"><span>'+(hardUnlocked?"":LOCK_ICON+" ")+t("hard")+'</span><small>'+bnNum(b.rating+300)+'</small></button>'
-  +'</div>'
-  +'<button class="arrow prev" id="botPrev">‹</button><button class="arrow next" id="botNext">›</button>';
- $("botDots").innerHTML=dotsHTML(BOTS.length,S.botIdx);
+  +'<button class="diff-btn '+(S.difficulty==="normal"?"sel":"")+'" id="diffNormal"><span>'+t("normal")+'</span><small>'+bnNum(bRating)+'</small></button>'
+  +'<button class="diff-btn '+(S.difficulty==="hard"?"sel":"")+(hardUnlocked?"":" locked")+'" id="diffHard"><span>'+(hardUnlocked?"":LOCK_ICON+" ")+t("hard")+'</span><small>'+bnNum(bRating+300)+'</small></button>'
+  +'</div>';
  /* play buttons */
  $("playBotBtn").innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13" r="1" fill="#fff"/><circle cx="14.5" cy="13" r="1" fill="#fff"/></svg>'+t("beatBot");
  $("playOnlineBtn").innerHTML='<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c1-3.6 3.8-5 6.5-5s5.5 1.4 6.5 5M16 5.4a3.4 3.4 0 0 1 0 5.6M18.5 15.4c1.6.7 2.6 2.1 3 4.6"/></svg>'+t("online");
@@ -5571,8 +5608,8 @@ function renderMenu(){
 function wireMenuArrows(){
  $("charPrev").onclick=function(){audioInit();SFX.click();S.charIdx=(S.charIdx+CHARS.length-1)%CHARS.length;renderMenu();};
  $("charNext").onclick=function(){audioInit();SFX.click();S.charIdx=(S.charIdx+1)%CHARS.length;renderMenu();};
- $("botPrev").onclick=function(){audioInit();SFX.click();S.botIdx=(S.botIdx+BOTS.length-1)%BOTS.length;if(S.difficulty==="hard"&&!S.unlockedHard[BOTS[S.botIdx].id])S.difficulty="normal";renderMenu();};
- $("botNext").onclick=function(){audioInit();SFX.click();S.botIdx=(S.botIdx+1)%BOTS.length;if(S.difficulty==="hard"&&!S.unlockedHard[BOTS[S.botIdx].id])S.difficulty="normal";renderMenu();};
+ $("lvlPrev").onclick=function(){audioInit();if(S.level>1){SFX.click();S.level--;syncLevel();saveGame();renderMenu();}};
+ $("lvlNext").onclick=function(){audioInit();if(S.level<S.levelUnlocked){SFX.click();S.level++;syncLevel();saveGame();renderMenu();}else{toast(t("levelLocked"));SFX.whiff();}};
  $("diffNormal").onclick=function(){audioInit();SFX.click();S.difficulty="normal";renderMenu();};
  $("diffHard").onclick=function(){audioInit();
    if(!S.unlockedHard[BOTS[S.botIdx].id]){toast(t("hardLocked"));SFX.whiff();return;}
@@ -6757,11 +6794,12 @@ function applyArena(){
  scene.fog.color.setHex(ar.fog);scene.fog.density=ar.fogD*(S.quality==="fast"?.75:S.quality==="medium"?.88:1);
  scene.background.setHex(ar.sky);
  dirLight.color.setHex(ar.light);
- laneGroup.visible=ar.id==="lane";
- fieldGroup.visible=ar.id==="field";
- hallGroup.visible=ar.id==="hall";
- if(skyGroup)skyGroup.visible=ar.id!=="hall";
- farLight.intensity=ar.id==="hall"?14:30;
+ var sc=ar.scene||ar.id;
+ laneGroup.visible=sc==="lane";
+ fieldGroup.visible=sc==="field";
+ hallGroup.visible=sc==="hall";
+ if(skyGroup)skyGroup.visible=sc!=="hall";
+ farLight.intensity=sc==="hall"?14:30;
 }
 function applyQuality(){
  var q=S.graphics;
@@ -6800,7 +6838,7 @@ function buildActor(side){
  var body=new THREE.Group();g.add(body);
  var mats={
   kit:mat(0xd93a2b,.68),kit2:mat(0x243b53,.78),skin:mat(0x9c6642,.48),
-  cap:mat(0x1d2733,.9),scarf:mat(0xffd23e,.9),shoe:mat(0xf6efdc,.6),hair:mat(0x1a1410,.95)
+  cap:mat(0x1d2733,.9),scarf:mat(0xffd23e,.9),shoe:mat(0xf6efdc,.6),hair:mat(0x1a1410,.95),racket:mat(0xc22e2e,.4,.35),cheek:mat(0xd98a6a,.7)
  };
  function part(geo,m,x,y,z,parent){
   var mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);
@@ -6831,6 +6869,7 @@ function buildActor(side){
  function arm(x,racket){
   var pivot=new THREE.Group();pivot.position.set(x,1.62,0);body.add(pivot);
   part(new THREE.CapsuleGeometry(.085,.3,4,10),mats.kit,0,-.2,0,pivot);
+  part(new THREE.TorusGeometry(.082,.02,6,14),mats.scarf,0,-.36,0,pivot).rotation.x=Math.PI/2; /* sleeve cuff */
   part(new THREE.CapsuleGeometry(.07,.24,4,10),mats.skin,0,-.5,0,pivot);
   part(new THREE.SphereGeometry(.085,10,8),mats.skin,0,-.72,0,pivot);
   if(racket)part(new THREE.TorusGeometry(.078,.028,8,14),mats.scarf,0,-.62,0,pivot).rotation.x=Math.PI/2;
@@ -6838,7 +6877,7 @@ function buildActor(side){
    var rk=new THREE.Group();rk.position.set(0,-.74,.02);rk.rotation.x=.5;pivot.add(rk);
    var handle=new THREE.Mesh(new THREE.CylinderGeometry(.026,.03,.4,8),mat(0x2b1d12,.7));
    handle.position.y=-.17;handle.castShadow=true;rk.add(handle);
-   var headFrame=new THREE.Mesh(new THREE.TorusGeometry(.215,.024,8,28),mat(0xc22e2e,.4,.35));
+    var headFrame=new THREE.Mesh(new THREE.TorusGeometry(.215,.024,8,28),mats.racket);
    headFrame.position.y=-.64;headFrame.scale.set(1,1.3,1);headFrame.castShadow=true;rk.add(headFrame);
    var strTex=canvasTex(128,128,function(g,w,h){g.clearRect(0,0,w,h);
      g.strokeStyle="rgba(245,248,250,.95)";g.lineWidth=1.4;
@@ -6847,12 +6886,15 @@ function buildActor(side){
    var strings=new THREE.Mesh(new THREE.CircleGeometry(.21,26),
      new THREE.MeshBasicMaterial({map:strTex,transparent:true,alphaTest:.08,side:THREE.DoubleSide}));
    strings.position.y=-.64;strings.scale.set(1,1.3,1);rk.add(strings);
-   var throat=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.18,6),mat(0xc22e2e,.4,.35));
+   var throat=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.18,6),mats.racket);
    throat.position.y=-.42;rk.add(throat);
   }
   return pivot;
  }
  var armL=arm(.33,false),armR=arm(-.33,true);
+ /* neck + jersey collar */
+ part(new THREE.CylinderGeometry(.075,.09,.16,10),mats.skin,0,1.74,0);
+ part(new THREE.TorusGeometry(.11,.028,8,18),mats.scarf,0,1.7,0).rotation.x=Math.PI/2;
  /* head, monkey cap, scarf */
  var headG=new THREE.Group();headG.position.set(0,1.94,0);body.add(headG);
  part(new THREE.SphereGeometry(.21,18,14),mats.skin,0,0,0,headG);
@@ -6865,6 +6907,7 @@ function buildActor(side){
   part(new THREE.BoxGeometry(.075,.016,.02),dark,ex,.048,.205,headG).rotation.z=ex>0?.12:-.12;
  });
  part(new THREE.SphereGeometry(.033,10,8),mats.skin,0,-.047,.212,headG);
+ [-.125,.125].forEach(function(cx){var ch=part(new THREE.SphereGeometry(.042,10,8),mats.cheek,cx,-.07,.165,headG);ch.scale.set(1,.7,.45);});
  part(new THREE.TorusGeometry(.043,.009,6,14,Math.PI),lip,0,-.085,.19,headG).rotation.z=Math.PI;
  var capTop=part(new THREE.SphereGeometry(.225,18,12,0,Math.PI*2,0,Math.PI*.58),mats.cap,0,.045,0,headG);
  var brim=part(new THREE.CylinderGeometry(.23,.24,.07,18),mats.cap,0,.1,0,headG);
@@ -6893,7 +6936,10 @@ function setAppearance(actor,data){
  actor.mats.skin.color.setHex(data.skin);
  actor.mats.cap.color.setHex(data.cap);
  actor.mats.scarf.color.setHex(data.scarf);
- actor.body.scale.setScalar((data.build||1)*.8); /* proportions of the reference view */
+ actor.mats.racket.color.setHex(data.scarf);
+ var bd=data.build||1;
+ actor.body.scale.set(bd*.8,.8,bd*.8); /* wider build = stockier, same height */
+ actor.headG.scale.setScalar(1/Math.max(.92,Math.min(1.1,bd)));
 }
 function animateActor(a,dt,time){
  var speed=Math.hypot(a.vel.x,a.vel.z);
@@ -7074,7 +7120,7 @@ function effStat(a,k){
 }
 function moveSpeed(a){
  var s=3.05+effStat(a,"spd")*.64;
- if(controlOf(a)==="ai"&&a===actorB&&G.mode==="bot")s*=S.difficulty==="hard"?1.08:(S.botIdx===0?.8:Math.min(1.12,.9+S.botIdx*.02));
+ if(controlOf(a)==="ai"&&a===actorB&&G.mode==="bot")s*=S.difficulty==="hard"?1.08:(S.level===1?.8:Math.min(1.18,.9+(S.level-1)*.01));
  if(a.recovery>0)s*=.45;
  return s;
 }
@@ -7169,6 +7215,7 @@ function buildShotPads(){
 }
 function startMatch(mode){
  audioInit();closeModal();
+ if(mode==="bot")syncLevel();
  G.mode=mode;S.mode=mode;S.paused=false;
  G.scoreA=0;G.scoreB=0;G.server=1;G.firstRally=true;G.ratingDelta=0;
  /* bot/local/watch matches are always first to 11; online stays 21 */
@@ -7275,7 +7322,7 @@ function launch(actor,type,target,T,risky){
  var land=predictLanding();G.landing=land;G.ttl=land.time;G.flightT=land.time;
  /* AI perception: reaction delay + landing error */
  if(controlOf(opp)==="ai"){
-  var skill=opp===actorB&&G.mode==="bot"?(BOTS[S.botIdx].rating+(S.difficulty==="hard"?300:0)):1050;
+  var skill=opp===actorB&&G.mode==="bot"?(levelRating(S.level)+(S.difficulty==="hard"?300:0)):1050;
   opp.aiDelay=clamp(.34-(skill-850)/2600,.08,.34);
   var err=clamp(.85-(skill-850)/1000,.18,.85);
   if(type==="smash")err*=1.35;if(type==="drop")err*=1.15;
@@ -7316,8 +7363,8 @@ function executeShot(actor,type,grade,aim){
  var errBase=type==="clear"?.13:type==="drop"?.17:type==="smash"?.24:.32;
  var err=errBase*(1.3-tec*.14)*gradeF;
  if(controlOf(actor)==="ai"&&actor===actorB&&G.mode==="bot")
-   err*=clamp(1.25-(BOTS[S.botIdx].rating-850)/1100,.55,1.25)*(S.difficulty==="hard"?.8:1)
-     *(S.botIdx===0&&S.difficulty!=="hard"?1.7:Math.max(.55,1.08-S.botIdx*.05)); /* error rate falls per level */
+   err*=clamp(1.25-(levelRating(S.level)-850)/1100,.45,1.25)*(S.difficulty==="hard"?.8:1)
+     *(S.level===1&&S.difficulty!=="hard"?1.7:Math.max(.42,1.08-(S.level-1)*.025)); /* error rate falls per level */
  if(fire){T*=.82;err*=.5;}
  targetX+=gauss()*err*2.1;
  depth+=gauss()*err*1.7;
@@ -7417,9 +7464,9 @@ function aiAttempt(actor){
  var dx=shuttle.position.x-actor.pos.x,dz=shuttle.position.z-actor.pos.z;
  var dist=Math.hypot(dx,dz);
  var reach=1.5+effStat(actor,"spd")*.07;
- var rating=actor===actorB&&G.mode==="bot"?BOTS[S.botIdx].rating+(S.difficulty==="hard"?300:0):actor===actorA?BOTS[S.botIdx].rating:1080;
+ var rating=actor===actorB&&G.mode==="bot"?levelRating(S.level)+(S.difficulty==="hard"?300:0):actor===actorA?levelRating(S.level):1080;
  var prob=.56+(rating-850)/1500-dist*.14-G.rally*.004;
- if(actor===actorB&&G.mode==="bot"){prob+=S.botIdx*.009;if(S.botIdx===0&&S.difficulty!=="hard")prob-=.17;} /* level scaling + gentle first bot */
+ if(actor===actorB&&G.mode==="bot"){prob+=Math.min(.16,(S.level-1)*.006);if(S.level===1&&S.difficulty!=="hard")prob-=.17;} /* level scaling + gentle first level */
  if(G.shotType==="serve")prob+=.22;
  if(G.shotType==="smash")prob-=(actor.data.type==="defender"?.16:.3);
  if(G.shotType==="drop")prob-=.07;
@@ -7432,7 +7479,7 @@ function aiAttempt(actor){
   var type=aiChooseShot(actor);
   var opp=other(actor);
   var aimX=(opp.pos.x>0?-1:1)*rand(.45,1);
-  if(actor===actorB&&G.mode==="bot"&&S.botIdx===0&&S.difficulty!=="hard")aimX*=.45; /* central returns */
+  if(actor===actorB&&G.mode==="bot"&&S.level===1&&S.difficulty!=="hard")aimX*=.45; /* central returns */
   if(actor.data.type==="trickster"&&Math.random()<.3)aimX*=-1;
   var aimY=type==="drop"?actor.side*rand(.3,.85):type==="clear"?-actor.side*rand(.3,.85):rand(-.4,.4);
   var grade=Math.random()<.28?"perfect":Math.random()<.8?"good":"early";
@@ -7489,7 +7536,7 @@ function endTip(won){
 function nextGoal(won,unlockedNow){
  var bot=BOTS[S.botIdx];
  if(unlockedNow)return nameOf(bot)+" — "+t("hard");
- if(won&&S.difficulty==="hard"&&S.botIdx<BOTS.length-1)return nameOf(BOTS[S.botIdx+1]);
+ if(won&&S.level<MAX_LEVEL)return t("level")+" "+bnNum(S.level+1)+": "+nameOf(BOTS[levelBotIdx(S.level+1)]);
  if(won)return nameOf(bot)+" — "+t("hard");
  return weakOf(bot);
 }
@@ -7499,7 +7546,7 @@ function endMatch(){
  var delta=0,unlockedNow=false;
  if(G.mode==="bot"){
   var bot=BOTS[S.botIdx];
-  var oppRating=bot.rating+(S.difficulty==="hard"?300:0);
+  var oppRating=levelRating(S.level)+(S.difficulty==="hard"?300:0);
   var expected=1/(1+Math.pow(10,(oppRating-S.rating)/400));
   delta=Math.round(32*((playerWon?1:0)-expected));
   if(playerWon)delta=Math.max(5,delta);else delta=Math.min(-5,delta);
@@ -7507,8 +7554,8 @@ function endMatch(){
   if(playerWon){S.wins++;S.chaWon++;S.streak++;}else{S.losses++;S.chaLost++;S.streak=0;}
   S.bestStreak=Math.max(S.bestStreak,S.streak);S.bestRally=Math.max(S.bestRally,G.stats.rally);
   if(playerWon){
-   S.beatenBots[bot.id]=true;
-   if(S.botIdx>=S.botLevel&&S.botLevel<BOTS.length-1){S.botLevel=S.botIdx+1;G.levelUnlockedNow=true;}
+   S.beatenBots[bot.id]=true;S.beatenLevels[S.level]=true;
+   if(S.level>=S.levelUnlocked&&S.levelUnlocked<MAX_LEVEL){S.levelUnlocked=S.level+1;G.levelUnlockedNow=true;}
    if(S.difficulty==="normal"&&!S.unlockedHard[bot.id]){S.unlockedHard[bot.id]=true;unlockedNow=true;}
   }
  }
@@ -7526,12 +7573,14 @@ function endMatch(){
   +'<div class="end-cha">'+cha+'</div>'
   +(G.mode==="bot"?'<div class="end-cha">'+t("ratingChange")+": "+bnNum(S.rating)+" ("+(delta>=0?"+":"")+bnNum(delta)+") · "+rankOf(S.rating)+'</div>':"")
   +(unlockedNow?'<div class="end-cha">'+t("hardUnlocked")+'</div>':"")
-  +(G.levelUnlockedNow?'<div class="end-cha">🔓 '+t("levelUnlocked")+" "+t("level")+" "+bnNum(S.botLevel+1)+": "+nameOf(BOTS[S.botLevel])+'</div>':"")
+  +(G.levelUnlockedNow?'<div class="end-cha">🔓 '+t("levelUnlocked")+" "+t("level")+" "+bnNum(S.level+1)+": "+nameOf(BOTS[levelBotIdx(S.level+1)])+" · "+nameOf(ARENAS[levelArenaIdx(S.level+1)])+'</div>':"")
+  +(G.mode==="bot"&&playerWon&&S.level>=MAX_LEVEL?'<div class="end-cha">'+t("allLevelsDone")+'</div>':"")
   +(G.mode==="bot"?'<div class="end-tip">🎯 '+t("tipLabel")+": "+endTip(playerWon)+'</div>'
     +'<div class="end-cha">'+t("nextUnlock")+": "+nextGoal(playerWon,unlockedNow)+'</div>':"")
   +'<div class="end-stats">'+[["statRally",G.stats.rally],["statSmash",G.stats.smash],["statPerfect",G.stats.perfect]]
     .filter(function(r){return G.mode==="bot"||r[0]==="statRally";})
     .map(function(r){return '<div class="profile-cell"><div class="v">'+bnNum(r[1])+'</div><div class="k">'+t(r[0])+'</div></div>';}).join("")+'</div>'
+  +(G.mode==="bot"&&playerWon&&S.level<MAX_LEVEL?'<button class="row-btn rb-green" id="mNextLevel">▶ '+t("nextLevel")+" "+bnNum(S.level+1)+'</button>':"")
   +'<button class="row-btn rb-red" id="mRematch">'+t("rematch")+'</button>'
   +'<button class="row-btn rb-yellow" id="mMenu">'+t("toMenu")+'</button>');
  $("mRematch").onclick=function(){SFX.click();
@@ -7539,6 +7588,7 @@ function endMatch(){
   if(G.mode==="online"&&!NET.on){closeModal();quitToMenu();return;}
   G.rematchVoice=true;startMatch(G.mode);};
  $("mMenu").onclick=function(){SFX.click();closeModal();quitToMenu();};
+ if($("mNextLevel"))$("mNextLevel").onclick=function(){SFX.click();S.level=Math.min(MAX_LEVEL,S.level+1);syncLevel();saveGame();startMatch("bot");};
 }
 </script>
 <script>
@@ -7752,7 +7802,7 @@ function update(dt){
   ringGroup.visible=false;updateCoach(false);
   if(controlOf(server)==="ai"){
    G.serveTimer+=dt;
-   if(G.serveTimer>1.1){var sr=Math.random();serveShot(server,(S.botIdx>=3&&sr<.15)?"smash":sr<.55?"drop":"clear",{x:rand(-.8,.8),y:0});}
+   if(G.serveTimer>1.1){var sr=Math.random();serveShot(server,(S.level>=4&&sr<Math.min(.3,.08+S.level*.008))?"smash":sr<.55?"drop":"clear",{x:rand(-.8,.8),y:0});}
   }
  }else if(G.state==="rally"){
   updateActorControl(actorA,dt);updateActorControl(actorB,dt);
@@ -7835,7 +7885,7 @@ function update(dt){
  if(cu.cx===undefined){cu.cx=camera.position.x;cu.cy=camera.position.y;cu.cz=camera.position.z;
   cu.lx=0;cu.ly=.8;cu.lz=-2;cu.pSmashA=0;cu.pSmashB=0;cu.pDiveA=0;cu.pDiveB=0;}
  if(G.state!=="menu"&&stringGroup)stringGroup.visible=false;else if(stringGroup)stringGroup.visible=true;
- var hallNow=ARENAS[S.arenaIdx]&&ARENAS[S.arenaIdx].id==="hall";
+ var hallNow=ARENAS[S.arenaIdx]&&(ARENAS[S.arenaIdx].scene||ARENAS[S.arenaIdx].id)==="hall";
  if(G.state==="menu"){
   cu.menu=true;
   if(orbitControls)orbitControls.enabled=false;
@@ -7976,15 +8026,13 @@ function togglePause(){
  S.paused=true;showPause();
 }
 function wireUI(){
- $("arenaPrev").onclick=function(){audioInit();SFX.click();S.arenaIdx=(S.arenaIdx+ARENAS.length-1)%ARENAS.length;renderMenu();};
- $("arenaNext").onclick=function(){audioInit();SFX.click();S.arenaIdx=(S.arenaIdx+1)%ARENAS.length;renderMenu();};
  $("profileBtn").onclick=function(){audioInit();SFX.click();showProfile();};
  $("leaderBtn").onclick=function(){audioInit();SFX.click();showLeaderboard();};
  $("settingsBtn").onclick=function(){audioInit();SFX.click();showSettings(false);};
  function soundToggle(){audioInit();musicStart();S.sound=!S.sound;if(!S.sound)voiceStop();musicSync();updateSoundIcons();saveGame();SFX.click();}
  $("menuSoundBtn").onclick=soundToggle;
  $("soundBtn").onclick=soundToggle;
- $("playBotBtn").onclick=function(){audioInit();if(!botUnlocked(S.botIdx)){toast(t("levelLocked"));SFX.whiff();return;}SFX.click();startMatch("bot");};
+ $("playBotBtn").onclick=function(){audioInit();syncLevel();SFX.click();startMatch("bot");};
  $("playOnlineBtn").onclick=function(){audioInit();SFX.click();showOnline();};
  $("inviteBtn").onclick=function(){SFX.click();startMatch("local2p");};
  if($("watchBtn"))$("watchBtn").onclick=function(){audioInit();SFX.click();startMatch("watch");};
